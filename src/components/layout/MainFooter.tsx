@@ -31,7 +31,7 @@ export function MainFooter() {
           <div className="grid gap-8 sm:grid-cols-3">
             {footerNavigation.map((group) => (
               <div key={group.heading}>
-                <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{group.heading}</h2>
+                <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-slate-600">{group.heading}</h2>
                 <ul className="mt-4 space-y-2.5">
                   {group.links.map((link) => (
                     <li key={`${group.heading}-${link.label}-${link.to}`}>

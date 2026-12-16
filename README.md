@@ -13,7 +13,7 @@ RECOVPH is planned as a unified lost-and-found recovery platform for citizens, b
 - Public pages: Home, How It Works, Browse Items, Item Categories, About RECOVPH, Organizations, Contact, Privacy Policy (draft), Terms of Service (draft), Get Started preparation, and Login preparation.
 - Header navigation, active link indicators, a keyboard-accessible mobile drawer, and a footer with legal and public links.
 - 12 standard item categories and 8 proposed organization types, each with a reusable card and a consistent Lucide icon.
-- Browse Items interface preview with Lost/Found tabs, search, category, municipality, and date filters, loading state, empty states, no-result state, reset, and a detail dialog. The preview is off by default and uses 12 clearly labeled local sample cards only.
+- Browse Items interface preview with Lost/Found tabs, search, category, municipality, and date filters, loading state, empty states, no-result state, reset, and a detail dialog. The preview is off by default and uses 16 clearly labeled local sample cards only.
 - Contact form with local validation, focus on the first invalid field, and an explicit notice that nothing was sent or saved.
 - Draft Privacy Policy and Terms of Service pages that state their draft status and do not claim independent legal certification.
 - Preparation pages for Get Started and Login that explain planned features without pretending to work.
@@ -57,7 +57,7 @@ npm run preview     # Preview the production build on port 3003
 | --- | --- | --- |
 | `/` | Home | Public page |
 | `/how-it-works` | How It Works | Public page with FAQ |
-| `/browse-items` | Browse Items | Interface preview; sample cards only, off by default |
+| `/browse-items` | Browse Items | Interface preview; 16 sample cards, off by default |
 | `/categories` | Item Categories | Public page; 12 categories |
 | `/about` | About RECOVPH | Public page |
 | `/organizations` | Organizations | Public page; portal layout is a static preview |

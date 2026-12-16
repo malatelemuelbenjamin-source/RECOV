@@ -127,7 +127,7 @@ function PrepCard({
           <Icon className="size-5" aria-hidden="true" />
         </span>
         {selected && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-trust-600 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.08em] text-white">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-trust-700 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.08em] text-white">
             <Check className="size-3" strokeWidth={3} aria-hidden="true" />
             You selected this
           </span>
@@ -186,7 +186,7 @@ export function GetStartedPage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntro eyebrow="Get Started · Preparation page" title={pageTitle} description={pageDescription} />
 
         <section className="py-12 sm:py-16" aria-labelledby="preparation-heading">
@@ -251,7 +251,7 @@ export function GetStartedPage() {
               <ul className="mt-6 space-y-2.5">
                 {unavailableFeatures.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5 text-sm leading-6 text-slate-600">
-                    <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+                    <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600">
                       <span className="h-0.5 w-2 rounded-full bg-slate-400" aria-hidden="true" />
                     </span>
                     <span>{feature}</span>

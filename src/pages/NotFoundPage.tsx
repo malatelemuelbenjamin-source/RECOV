@@ -20,7 +20,7 @@ export function NotFoundPage() {
 
       <MainHeader />
 
-      <main id="main-content" className="flex items-center justify-center py-16 sm:py-24">
+      <main id="main-content" tabIndex={-1} className="flex items-center justify-center py-16 sm:py-24">
         <PageContainer>
           <div className="mx-auto w-full max-w-xl text-center">
             <h1 className="sr-only">Page not found</h1>
@@ -31,6 +31,7 @@ export function NotFoundPage() {
 
             <div className="mt-6 overflow-hidden rounded-3xl border border-line bg-white shadow-card">
               <EmptyState
+                titleAs="h2"
                 icon={Compass}
                 title="We couldn't find that page."
                 description="The address may be mistyped or the page may have moved. Use the public navigation or the buttons below to get back to the RECOVPH preview."

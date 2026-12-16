@@ -19,7 +19,7 @@ export function ItemCard({ item, category, onView }: ItemCardProps) {
         <span
           className={cn(
             'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold text-white',
-            item.type === 'lost' ? 'bg-navy-950' : 'bg-trust-600',
+            item.type === 'lost' ? 'bg-navy-950' : 'bg-trust-700',
           )}
         >
           {item.type === 'lost' ? 'Lost item' : 'Found item'}
@@ -33,7 +33,7 @@ export function ItemCard({ item, category, onView }: ItemCardProps) {
         </span>
         <div className="min-w-0">
           <h3 className="text-base font-bold leading-snug tracking-[-0.01em] text-navy-950">{item.title}</h3>
-          <p className="mt-1 text-xs font-semibold text-slate-500">{category.name}</p>
+          <p className="mt-1 text-xs font-semibold text-slate-600">{category.name}</p>
         </div>
       </div>
 
@@ -41,13 +41,13 @@ export function ItemCard({ item, category, onView }: ItemCardProps) {
 
       <div className="mt-4 space-y-2 border-t border-line pt-4 text-sm text-slate-600">
         <p className="flex items-start gap-2">
-          <MapPin className="mt-0.5 size-4 shrink-0 text-slate-400" aria-hidden="true" />
+          <MapPin className="mt-0.5 size-4 shrink-0 text-slate-600" aria-hidden="true" />
           <span>
-            {item.municipality} <span className="text-slate-400">·</span> {item.publicArea}
+            {item.municipality} <span className="text-slate-600">·</span> {item.publicArea}
           </span>
         </p>
         <p className="flex items-center gap-2">
-          <CalendarDays className="size-4 shrink-0 text-slate-400" aria-hidden="true" />
+          <CalendarDays className="size-4 shrink-0 text-slate-600" aria-hidden="true" />
           <span>Reported {formatDate(item.reportedAt)}</span>
         </p>
       </div>

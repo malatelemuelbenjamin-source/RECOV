@@ -9,6 +9,7 @@ import { MainHeader } from '@/components/layout/MainHeader';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { Button } from '@/components/ui/Button';
 import { itemCategories } from '@/constants/item-categories';
+import { getPreviewTypeForCategory } from '@/constants/browse-preview';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 const categoryPrinciples = [
@@ -46,7 +47,7 @@ export function CategoriesPage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntro
           eyebrow="Item Categories"
           title="A clear category system for every kind of report."
@@ -83,7 +84,7 @@ export function CategoriesPage() {
                 <CategoryCard
                   key={category.id}
                   category={category}
-                  to={`/browse-items?preview=1&type=lost&category=${category.id}`}
+                  to={`/browse-items?preview=1&type=${getPreviewTypeForCategory(category.id)}&category=${category.id}`}
                   linkLabel="Preview sample items"
                 />
               ))}
@@ -94,13 +95,11 @@ export function CategoriesPage() {
         <section className="border-y border-line bg-white py-16 sm:py-20" aria-labelledby="category-principles-heading">
           <PageContainer>
             <SectionHeading
+              id="category-principles-heading"
               eyebrow="How categories are planned to work"
               title="Consistent categories make recovery easier to navigate."
               description="The category system is more than a label. It shapes how reports are written, how people search, and how potential matches are suggested."
             />
-            <h2 id="category-principles-heading" className="sr-only">
-              Category principles
-            </h2>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {categoryPrinciples.map((principle) => {
                 const Icon = principle.icon;

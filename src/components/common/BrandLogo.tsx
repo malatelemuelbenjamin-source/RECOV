@@ -42,13 +42,13 @@ export function BrandLogo({ inverted = false, compact = false, className }: Bran
             inverted ? 'text-white' : 'text-navy-950',
           )}
         >
-          RECOV<span className="text-trust-500">PH</span>
+          RECOV<span className={cn('text-trust-700', inverted && 'text-trust-300')}>PH</span>
         </span>
         {!compact && (
           <span
             className={cn(
               'mt-1 text-[0.64rem] font-semibold tracking-[0.02em]',
-              inverted ? 'text-navy-100' : 'text-slate-500',
+              inverted ? 'text-navy-100' : 'text-slate-600',
             )}
           >
             Lost &amp; Found Recovery

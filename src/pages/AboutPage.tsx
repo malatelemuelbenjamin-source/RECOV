@@ -141,7 +141,7 @@ export function AboutPage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntro
           eyebrow="About RECOVPH"
           title="A community-powered approach to lost and found."
@@ -212,13 +212,13 @@ export function AboutPage() {
                         className={
                           phase.current
                             ? 'text-xs font-bold uppercase tracking-[0.12em] text-trust-700'
-                            : 'text-xs font-bold uppercase tracking-[0.12em] text-slate-500'
+                            : 'text-xs font-bold uppercase tracking-[0.12em] text-slate-600'
                         }
                       >
                         {phase.label}
                       </p>
                       {phase.current && (
-                        <span className="rounded-full bg-trust-600 px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.08em] text-white">
+                        <span className="rounded-full bg-trust-700 px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.08em] text-white">
                           Current
                         </span>
                       )}
@@ -228,7 +228,7 @@ export function AboutPage() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-4 text-xs leading-5 text-slate-500">
+              <p className="mt-4 text-xs leading-5 text-slate-600">
                 Phases follow the project roadmap. No completion dates are promised.
               </p>
             </aside>
@@ -275,13 +275,11 @@ export function AboutPage() {
         <section className="py-16 sm:py-20" aria-labelledby="problem-heading">
           <PageContainer>
             <SectionHeading
+              id="problem-heading"
               eyebrow="Why it is being developed"
               title="Lost and found today is often fragmented and unclear."
               description="Communities already want to help. The missing piece is a shared, trustworthy way to connect the people who lose items, the people who find them, and the organizations that hold them safely."
             />
-            <h2 id="problem-heading" className="sr-only">
-              The problem RECOVPH aims to address
-            </h2>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {problemPoints.map((point) => {
                 const Icon = point.icon;
@@ -303,14 +301,12 @@ export function AboutPage() {
           <PageContainer>
             <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
               <SectionHeading
+                id="approach-heading"
                 eyebrow="Proposed community-based approach"
                 title="People, institutions, and responsible technology working together."
                 description="RECOVPH is not designed as a standalone app that replaces local practice. It is designed as shared civic infrastructure that helps existing community networks cooperate."
               />
               <div>
-                <h2 id="approach-heading" className="sr-only">
-                  Proposed community-based approach
-                </h2>
                 <ul className="space-y-4">
                   {approachPillars.map((pillar) => {
                     const Icon = pillar.icon;
@@ -364,7 +360,7 @@ export function AboutPage() {
                     </div>
                   ))}
                 </dl>
-                <p className="mt-5 text-xs leading-5 text-slate-500">
+                <p className="mt-5 text-xs leading-5 text-slate-600">
                   These are goals, not measured results. RECOVPH has no live users, reports, or recovery statistics yet.
                 </p>
               </article>

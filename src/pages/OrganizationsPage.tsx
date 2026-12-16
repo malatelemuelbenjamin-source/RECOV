@@ -89,7 +89,7 @@ export function OrganizationsPage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntro
           eyebrow="For Organizations"
           title="A shared recovery process for the institutions communities already trust."
@@ -109,15 +109,12 @@ export function OrganizationsPage() {
 
             <div className="mt-12">
               <SectionHeading
+                id="organization-types-heading"
                 eyebrow="Who can participate"
                 title="Eight organization types, one coordinated process."
                 description="Each organization type has different responsibilities and custody practices. The proposed benefits and participation model below are starting points for discussion, not final agreements."
               />
             </div>
-            <h2 id="organization-types-heading" className="sr-only">
-              Organization types
-            </h2>
-
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {organizationTypes.map((organization) => (
                 <OrganizationCard key={organization.id} organization={organization} />
@@ -129,14 +126,11 @@ export function OrganizationsPage() {
         <section className="border-y border-line bg-white py-16 sm:py-20" aria-labelledby="participation-heading">
           <PageContainer>
             <SectionHeading
+              id="participation-heading"
               eyebrow="Proposed participation process"
               title="From inquiry to active participant, in five clear steps."
               description="Participation will be deliberate and verified. Organizations will not be able to create privileged accounts on their own."
             />
-            <h2 id="participation-heading" className="sr-only">
-              Proposed participation process
-            </h2>
-
             <ol className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
               {participationSteps.map((step, index) => {
                 const Icon = step.icon;
@@ -157,7 +151,7 @@ export function OrganizationsPage() {
               })}
             </ol>
 
-            <p className="mt-5 text-xs leading-5 text-slate-500">
+            <p className="mt-5 text-xs leading-5 text-slate-600">
               Steps shown are a proposal. No inquiry creates an account, and no onboarding is available in Phase 1.
             </p>
           </PageContainer>
@@ -167,6 +161,7 @@ export function OrganizationsPage() {
           <PageContainer>
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <SectionHeading
+                id="portal-preview-heading"
                 eyebrow="Future organization portal"
                 title="A look at the planned workspace."
                 description="The organization portal is planned for a later phase. The static preview below shows the intended layout only. It is not interactive, displays no live data, and no account can sign in."
@@ -176,10 +171,6 @@ export function OrganizationsPage() {
               </Badge>
             </div>
 
-            <h2 id="portal-preview-heading" className="sr-only">
-              Organization portal preview
-            </h2>
-
             <div className="mt-8 overflow-hidden rounded-3xl border border-line bg-white shadow-card">
               <div className="flex items-center justify-between gap-3 border-b border-line bg-navy-50/70 px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2" aria-hidden="true">
@@ -187,7 +178,7 @@ export function OrganizationsPage() {
                   <span className="size-2.5 rounded-full bg-navy-200" />
                   <span className="size-2.5 rounded-full bg-navy-200" />
                 </div>
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-600">
                   Static layout preview · no live data
                 </p>
               </div>
@@ -246,7 +237,7 @@ export function OrganizationsPage() {
                         Example workspace layout
                       </p>
                     </div>
-                    <span className="rounded-full bg-white px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.08em] text-slate-500 ring-1 ring-inset ring-line">
+                    <span className="rounded-full bg-white px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.08em] text-slate-600 ring-1 ring-inset ring-line">
                       No live data
                     </span>
                   </div>
@@ -254,11 +245,11 @@ export function OrganizationsPage() {
                   <div className="mt-5 grid gap-3 sm:grid-cols-3">
                     {portalMetrics.map((metric) => (
                       <div key={metric.label} className="rounded-2xl border border-line bg-white p-4">
-                        <p className="text-[0.68rem] font-semibold text-slate-500">{metric.label}</p>
+                        <p className="text-[0.68rem] font-semibold text-slate-600">{metric.label}</p>
                         <p className="mt-2 text-2xl font-extrabold text-navy-200" aria-hidden="true">
                           {metric.value}
                         </p>
-                        <p className="mt-1 text-[0.65rem] text-slate-400">Placeholder — no data</p>
+                        <p className="mt-1 text-[0.65rem] text-slate-600">Placeholder — no data</p>
                       </div>
                     ))}
                   </div>
@@ -266,7 +257,7 @@ export function OrganizationsPage() {
                   <div className="mt-4 rounded-2xl border border-line bg-white p-4 sm:p-5">
                     <div className="flex items-center justify-between gap-3">
                       <p className="text-sm font-bold text-navy-950">Recovery queue</p>
-                      <span className="text-[0.65rem] font-semibold text-slate-400">Planned layout</span>
+                      <span className="text-[0.65rem] font-semibold text-slate-600">Planned layout</span>
                     </div>
                     <div className="mt-4 space-y-2.5" aria-hidden="true">
                       {[0, 1, 2].map((row) => (
@@ -280,7 +271,7 @@ export function OrganizationsPage() {
                         </div>
                       ))}
                     </div>
-                    <p className="mt-4 text-xs leading-5 text-slate-500">
+                    <p className="mt-4 text-xs leading-5 text-slate-600">
                       In the live portal, authorized staff will review reports, claims, and turnover tasks here.
                       Placeholder rows are not records.
                     </p>

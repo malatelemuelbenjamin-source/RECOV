@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
+import { useBackgroundInert } from '@/hooks/useBackgroundInert';
 import { cn } from '@/lib/cn';
 
 const focusableSelector =
@@ -31,6 +32,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
   const onCloseRef = useRef(onClose);
 
   useBodyScrollLock(open);
+  useBackgroundInert(open);
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -131,7 +133,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
             type="button"
             onClick={() => onCloseRef.current()}
             aria-label="Close dialog"
-            className="-mr-1 -mt-1 inline-flex size-9 shrink-0 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-navy-50 hover:text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-trust-500"
+            className="-mr-1 -mt-1 inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-navy-50 hover:text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-trust-500"
           >
             <X className="size-5" aria-hidden="true" />
           </button>

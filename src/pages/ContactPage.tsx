@@ -89,6 +89,7 @@ export function ContactPage() {
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
   const [localChecksPassed, setLocalChecksPassed] = useState(false);
+  const errorCount = Object.values(errors).filter(Boolean).length;
 
   function updateField(field: ContactField, value: string) {
     const nextValues = { ...values, [field]: value };
@@ -131,7 +132,7 @@ export function ContactPage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntro
           eyebrow="Contact"
           title="Let's talk about RECOVPH."
@@ -230,14 +231,14 @@ export function ContactPage() {
                   </div>
                 )}
 
-                {hasAttemptedSubmit && !localChecksPassed && (
+                {hasAttemptedSubmit && !localChecksPassed && errorCount > 0 && (
                   <p className="text-sm font-semibold text-red-700">
                     Please fix the highlighted {Object.keys(errors).filter((field) => errors[field as ContactField]).length === 1 ? 'field' : 'fields'} above, then check the form again.
                   </p>
                 )}
 
                 <FormActions className="sm:items-center sm:justify-between">
-                  <p className="text-xs leading-5 text-slate-500 sm:max-w-xs">
+                  <p className="text-xs leading-5 text-slate-600 sm:max-w-xs">
                     This button checks your entries. It does not send or store a message.
                   </p>
                   <Button

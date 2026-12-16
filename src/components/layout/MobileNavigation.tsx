@@ -5,6 +5,7 @@ import { ArrowRight, X } from 'lucide-react';
 import { BrandLogo } from '@/components/common/BrandLogo';
 import { buttonClassName } from '@/components/ui/button-styles';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
+import { useBackgroundInert } from '@/hooks/useBackgroundInert';
 import { mainNavigation } from '@/constants/navigation';
 import { cn } from '@/lib/cn';
 
@@ -22,6 +23,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
   const onCloseRef = useRef(onClose);
 
   useBodyScrollLock(open);
+  useBackgroundInert(open);
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -114,7 +116,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
             data-autofocus
             onClick={() => onCloseRef.current()}
             aria-label="Close navigation menu"
-            className="inline-flex size-10 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-navy-50 hover:text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-trust-500"
+            className="inline-flex size-10 items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-navy-50 hover:text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-trust-500"
           >
             <X className="size-5" aria-hidden="true" />
           </button>
@@ -159,7 +161,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
             <span>Get Started</span>
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-          <p className="pt-1 text-center text-xs leading-5 text-slate-500">
+          <p className="pt-1 text-center text-xs leading-5 text-slate-600">
             Accounts and reporting are planned for a later phase.
           </p>
         </div>

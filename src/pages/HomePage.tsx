@@ -27,6 +27,7 @@ import { MainHeader } from '@/components/layout/MainHeader';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { Button } from '@/components/ui/Button';
 import { featuredCategoryIds, itemCategories, type ItemCategory } from '@/constants/item-categories';
+import { getPreviewTypeForCategory } from '@/constants/browse-preview';
 import { organizationTypes } from '@/constants/organization-types';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
@@ -147,7 +148,7 @@ export function HomePage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <HeroSection
           eyebrow={
             <>
@@ -189,7 +190,7 @@ export function HomePage() {
                 Browse Reported Items
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              <span className="text-xs font-medium text-slate-500">UI preview only — live reports are not available yet.</span>
+              <span className="text-xs font-medium text-slate-600">UI preview only — live reports are not available yet.</span>
             </p>
           }
           note={
@@ -207,6 +208,7 @@ export function HomePage() {
           <PageContainer>
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <SectionHeading
+                id="how-it-works-heading"
                 eyebrow="How it works"
                 title="From lost to found, in four clear steps."
                 description="RECOVPH is designed around a simple recovery journey. Each step is planned to keep private information safe while helping the right item reach the right person."
@@ -219,9 +221,6 @@ export function HomePage() {
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-            <h2 id="how-it-works-heading" className="sr-only">
-              How RECOVPH works
-            </h2>
             <ol className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {recoverySteps.map((step, index) => (
                 <HowItWorksStep
@@ -233,7 +232,7 @@ export function HomePage() {
                 />
               ))}
             </ol>
-            <p className="mt-5 text-xs leading-5 text-slate-500">
+            <p className="mt-5 text-xs leading-5 text-slate-600">
               This is the proposed journey. Reporting, matching, claims, and turnover are not active in Phase 1.
             </p>
           </PageContainer>
@@ -242,13 +241,11 @@ export function HomePage() {
         <section className="border-y border-line bg-white py-20 sm:py-24" aria-labelledby="features-heading">
           <PageContainer>
             <SectionHeading
+              id="features-heading"
               eyebrow="Proposed capabilities"
               title="Built to make recovery simpler, safer, and more coordinated."
               description="These capabilities are planned for later phases. They show the direction of RECOVPH and are not live features yet."
             />
-            <h2 id="features-heading" className="sr-only">
-              Proposed RECOVPH capabilities
-            </h2>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {featureHighlights.map((feature) => (
                 <FeatureCard
@@ -267,6 +264,7 @@ export function HomePage() {
           <PageContainer>
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <SectionHeading
+                id="categories-heading"
                 eyebrow="Item categories"
                 title="A consistent way to describe what was lost or found."
                 description="Clear categories help people search faster and help RECOVPH suggest better matches. Sensitive categories such as identification cards will default to private visibility in live use."
@@ -275,20 +273,17 @@ export function HomePage() {
                 View all 12 categories
               </Button>
             </div>
-            <h2 id="categories-heading" className="sr-only">
-              Featured item categories
-            </h2>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {featuredCategories.map((category) => (
                 <CategoryCard
                   key={category.id}
                   category={category}
-                  to={`/browse-items?preview=1&type=lost&category=${category.id}`}
+                  to={`/browse-items?preview=1&type=${getPreviewTypeForCategory(category.id)}&category=${category.id}`}
                   linkLabel="Preview in item browser"
                 />
               ))}
             </div>
-            <p className="mt-5 text-xs leading-5 text-slate-500">
+            <p className="mt-5 text-xs leading-5 text-slate-600">
               Category links open the item browser with clearly labeled sample cards. They are not real reports.
             </p>
           </PageContainer>
@@ -298,6 +293,7 @@ export function HomePage() {
           <PageContainer className="grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-14">
             <div>
               <SectionHeading
+                id="impact-heading"
                 tone="dark"
                 eyebrow="Community impact"
                 title="Recovery works better when a whole community takes part."
@@ -312,9 +308,6 @@ export function HomePage() {
               </Link>
             </div>
 
-            <h2 id="impact-heading" className="sr-only">
-              Community impact
-            </h2>
             <ul className="space-y-4">
               {communityImpacts.map((impact) => {
                 const Icon = impact.icon;
@@ -341,6 +334,7 @@ export function HomePage() {
           <PageContainer>
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <SectionHeading
+                id="organizations-heading"
                 eyebrow="For organizations"
                 title="Made for the places where lost items turn up."
                 description="Barangays, LGUs, schools, transport operators, terminals, and businesses can all play a role. RECOVPH is designed to give each one a clear, limited, and accountable workspace."
@@ -349,10 +343,6 @@ export function HomePage() {
                 Explore organization participation
               </Button>
             </div>
-            <h2 id="organizations-heading" className="sr-only">
-              Organizations that may participate
-            </h2>
-
             <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {organizationTypes.map((organization) => {
                 const Icon = organization.icon;

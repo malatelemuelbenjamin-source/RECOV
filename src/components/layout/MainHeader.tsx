@@ -56,7 +56,7 @@ export function MainHeader() {
           type="button"
           onClick={() => setIsMobileNavOpen(true)}
           aria-expanded={isMobileNavOpen}
-          aria-controls="mobile-navigation"
+          aria-controls={isMobileNavOpen ? 'mobile-navigation' : undefined}
           aria-label="Open navigation menu"
           className="inline-flex size-11 items-center justify-center rounded-xl text-navy-900 ring-1 ring-inset ring-navy-200 transition-colors hover:bg-navy-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-trust-500 xl:hidden"
         >

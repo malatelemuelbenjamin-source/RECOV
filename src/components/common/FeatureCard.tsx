@@ -15,7 +15,7 @@ export function FeatureCard({ icon: Icon, title, description, badge }: FeatureCa
           <Icon className="size-5" aria-hidden="true" />
         </span>
         {badge && (
-          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-slate-500">
+          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-slate-600">
             {badge}
           </span>
         )}

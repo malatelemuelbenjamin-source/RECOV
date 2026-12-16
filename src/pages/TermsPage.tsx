@@ -35,7 +35,7 @@ export function TermsPage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntro
           eyebrow="Draft · Terms of Service"
           title="Terms of Service (Draft)"

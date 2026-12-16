@@ -52,7 +52,7 @@ export function LoginPage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntro
           eyebrow="Login · Preparation page"
           title="Signing in is coming soon."
@@ -117,7 +117,7 @@ export function LoginPage() {
                     </li>
                   ))}
                 </ol>
-                <p className="mt-4 text-xs leading-5 text-slate-500">
+                <p className="mt-4 text-xs leading-5 text-slate-600">
                   This is a plan, not a description of active security features. RECOVPH does not store passwords in
                   Phase 1 because no accounts exist.
                 </p>
@@ -146,7 +146,7 @@ export function LoginPage() {
                 </div>
               </div>
 
-              <p className="px-1 text-xs leading-5 text-slate-500">
+              <p className="px-1 text-xs leading-5 text-slate-600">
                 Are you an organization interested in participating? Visit the{' '}
                 <Link
                   to="/organizations"

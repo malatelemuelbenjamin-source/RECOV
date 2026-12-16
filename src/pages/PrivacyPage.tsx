@@ -36,7 +36,7 @@ export function PrivacyPage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntro
           eyebrow="Draft · Privacy Policy"
           title="Privacy Policy (Draft)"
@@ -232,9 +232,9 @@ export function PrivacyPage() {
 
           <LegalSection id="cookies" title="11. Cookies and local storage">
             <p>
-              The Phase 1 website does not use analytics, advertising pixels, or tracking cookies. The contact form
-              keeps entries only in page memory and does not save them to local storage or a server. The sample item
-              browser keeps its filter state in page memory only.
+              The Phase 1 website does not use analytics, advertising pixels, or tracking cookies.               The contact form keeps entries only in page memory and does not save them to local storage or a server. The sample item
+              browser keeps search text and some filters in page memory, and stores the selected tab and category in the page URL so a
+              preview link can be shared. No filter state is saved to local storage or a server.
             </p>
             <p>
               Future phases may need essential cookies or secure session storage for sign-in. Any non-essential

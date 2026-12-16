@@ -214,7 +214,7 @@ function StageCard({ stage }: { stage: JourneyStage }) {
           </ul>
 
           {stage.note && (
-            <p className="mt-4 flex items-start gap-2 rounded-xl border border-line bg-white px-3.5 py-3 text-xs leading-5 text-slate-500">
+            <p className="mt-4 flex items-start gap-2 rounded-xl border border-line bg-white px-3.5 py-3 text-xs leading-5 text-slate-600">
               <Info className="mt-0.5 size-3.5 shrink-0 text-trust-700" aria-hidden="true" />
               <span>{stage.note}</span>
             </p>
@@ -239,7 +239,7 @@ export function HowItWorksPage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntro
           eyebrow="How It Works"
           title="A clear, safer path from lost to recovered."
@@ -343,7 +343,7 @@ export function HowItWorksPage() {
                     <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-lg text-left text-base font-bold text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-trust-500 [&::-webkit-details-marker]:hidden">
                       <span>{faq.question}</span>
                       <ChevronDown
-                        className="mt-0.5 size-5 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
+                        className="mt-0.5 size-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180"
                         aria-hidden="true"
                       />
                     </summary>

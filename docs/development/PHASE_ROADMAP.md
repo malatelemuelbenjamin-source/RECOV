@@ -59,7 +59,7 @@ Phase 0 was reviewed, committed as `b1cfedc`, and pushed to the `main` branch of
 | Mobile navigation opens and closes | Met | Opens as a modal drawer, traps focus, closes on Escape, returns focus, closes on link click |
 | How It Works page loads and FAQ expands | Met | Mouse and keyboard activation tested |
 | Browse Items loads with honest empty state | Met | Default state shows no live reports and zero sample cards |
-| Tabs, search, filters, reset, loading, and no-result states behave correctly | Met | 12 sample cards; 6 per tab; filtered counts and no-result reset verified; keyboard tab navigation verified |
+| Tabs, search, filters, reset, loading, and no-result states behave correctly | Met | 16 sample cards; 8 per tab; filtered counts and no-result reset verified; keyboard tab navigation verified |
 | Item detail preview layout works accessibly | Met | Dialog opens from a card, has no claim action, closes on Escape, returns focus |
 | About, Categories, Organizations, and Contact pages load | Met | Route sweep with headings, titles, and zero console errors |
 | Contact form validates inputs | Met | Empty, invalid email, short message, and valid cases tested; first invalid field receives focus; nothing sent |

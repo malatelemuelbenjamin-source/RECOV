@@ -177,4 +177,54 @@ export const sampleBrowseItems: PreviewItem[] = [
       'Sample card: a folded yellow raincoat with a small tear on one sleeve, kept in a secure place.',
     reportedAt: daysAgo(40),
   },
+  {
+    id: 'preview-lost-07',
+    type: 'lost',
+    title: 'Student identification card in a clear sleeve',
+    categoryId: 'ids-documents',
+    municipality: 'Manila',
+    publicArea: 'Near a university gate',
+    description:
+      'Sample card: a student ID in a clear sleeve, lost on the way to class. Public previews never show the name, ID number, or photo.',
+    reportedAt: daysAgo(5),
+  },
+  {
+    id: 'preview-lost-08',
+    type: 'lost',
+    title: 'Blue motorcycle helmet with a small scratch',
+    categoryId: 'vehicles-accessories',
+    municipality: 'Quezon City',
+    publicArea: 'Near a parking area',
+    description:
+      'Sample card: a blue full-face helmet with a small scratch on the visor, left near a parking area.',
+    reportedAt: daysAgo(7),
+  },
+  {
+    id: 'preview-found-07',
+    type: 'found',
+    title: 'Small brown dog with a red collar',
+    categoryId: 'pets-animals',
+    municipality: 'Cebu City',
+    publicArea: 'Near a barangay hall',
+    description:
+      'Sample card: a small brown dog with a red collar, found near a barangay hall. The exact holding location is private.',
+    reportedAt: daysAgo(2),
+  },
+  {
+    id: 'preview-found-08',
+    type: 'found',
+    title: 'Pair of blue badminton rackets in a carry bag',
+    categoryId: 'other-items',
+    municipality: 'Davao City',
+    publicArea: 'Near a public sports complex',
+    description:
+      'Sample card: two blue badminton rackets in a black carry bag, turned over to staff. Contents are kept private.',
+    reportedAt: daysAgo(11),
+  },
 ];
+
+export function getPreviewTypeForCategory(categoryId: string): ItemReportType {
+  return sampleBrowseItems.some((item) => item.type === 'lost' && item.categoryId === categoryId)
+    ? 'lost'
+    : 'found';
+}

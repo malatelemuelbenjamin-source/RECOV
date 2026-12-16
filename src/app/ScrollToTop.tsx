@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 /** Scroll to the top on page changes, or to the target section when a hash is present. */
 export function ScrollToTop() {
-  const { pathname, search, hash } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -16,7 +16,7 @@ export function ScrollToTop() {
     }
 
     window.scrollTo(0, 0);
-  }, [pathname, search, hash]);
+  }, [pathname, hash]);
 
   return null;
 }

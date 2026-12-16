@@ -25,6 +25,7 @@ import { LoadingState } from '@/components/ui/LoadingState';
 import {
   browseMunicipalities,
   dateRangeOptions,
+  getPreviewTypeForCategory,
   sampleBrowseItems,
   type PreviewItem,
 } from '@/constants/browse-preview';
@@ -46,9 +47,11 @@ export function BrowseItemsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const typeParam = searchParams.get('type');
-  const reportType: ItemReportType = typeParam === 'found' ? 'found' : 'lost';
   const categoryParam = searchParams.get('category');
   const category = categoryParam && getCategoryById(categoryParam) ? categoryParam : 'all';
+  const explicitType = typeParam === 'lost' || typeParam === 'found' ? typeParam : null;
+  const reportType: ItemReportType =
+    explicitType ?? (category !== 'all' ? getPreviewTypeForCategory(category) : 'lost');
   const showPreview = searchParams.get('preview') === '1';
 
   const [query, setQuery] = useState('');
@@ -131,6 +134,13 @@ export function BrowseItemsPage() {
   }, [reportType, query, category, municipality, dateRange]);
 
   const isFiltered = query.trim() !== '' || category !== 'all' || municipality !== 'all' || dateRange !== 'any';
+  const alternateType: ItemReportType = reportType === 'lost' ? 'found' : 'lost';
+  const hasAlternateCategorySamples =
+    category !== 'all' &&
+    query.trim() === '' &&
+    municipality === 'all' &&
+    dateRange === 'any' &&
+    sampleBrowseItems.some((item) => item.type === alternateType && item.categoryId === category);
   const selectedCategory = selectedItem ? getCategoryById(selectedItem.categoryId) : undefined;
   const typeLabel = reportType === 'lost' ? 'lost' : 'found';
 
@@ -198,7 +208,7 @@ export function BrowseItemsPage() {
 
       <MainHeader />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <PageIntro
           eyebrow="Browse Items"
           title="Public lost-and-found discovery."
@@ -275,8 +285,8 @@ export function BrowseItemsPage() {
               </div>
             </div>
 
-            <p className="mt-3 text-xs leading-5 text-slate-500">
-              The preview is off by default. Turning it on loads 12 sample cards from this page only — no database or
+            <p className="mt-3 text-xs leading-5 text-slate-600">
+              The preview is off by default. Turning it on loads 16 sample cards from this page only — no database or
               network request is used.
             </p>
 
@@ -308,7 +318,7 @@ export function BrowseItemsPage() {
               role="tabpanel"
               aria-labelledby={`browse-tab-${reportType}`}
               tabIndex={0}
-              className="mt-6 rounded-3xl focus-visible:outline-none"
+              className="mt-6 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-trust-500 focus-visible:ring-offset-2"
             >
               {!showPreview ? (
                 <div className="rounded-3xl border border-dashed border-navy-200 bg-white">
@@ -335,12 +345,26 @@ export function BrowseItemsPage() {
                 <div className="rounded-3xl border border-line bg-white shadow-card">
                   <EmptyState
                     icon={SearchX}
-                    title="No sample items match these filters."
-                    description="Try a different search term or a wider date range. You can reset all filters and search text to see the full sample set again."
+                    title={
+                      hasAlternateCategorySamples
+                        ? `No ${typeLabel} sample cards in this category.`
+                        : 'No sample items match these filters.'
+                    }
+                    description={
+                      hasAlternateCategorySamples
+                        ? `This category has ${alternateType} sample cards. Switch tabs to view them.`
+                        : 'Try a different search term or a wider date range. You can reset all filters and search text to see the full sample set again.'
+                    }
                     action={
-                      <Button variant="outline" onClick={resetAll}>
-                        Reset search and filters
-                      </Button>
+                      hasAlternateCategorySamples ? (
+                        <Button variant="outline" onClick={() => selectReportType(alternateType, true)}>
+                          View {alternateType} sample cards
+                        </Button>
+                      ) : (
+                        <Button variant="outline" onClick={resetAll}>
+                          Reset search and filters
+                        </Button>
+                      )
                     }
                     className="py-14"
                   />
@@ -407,7 +431,7 @@ export function BrowseItemsPage() {
               <span
                 className={cn(
                   'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold text-white',
-                  selectedItem.type === 'lost' ? 'bg-navy-950' : 'bg-trust-600',
+                  selectedItem.type === 'lost' ? 'bg-navy-950' : 'bg-trust-700',
                 )}
               >
                 {selectedItem.type === 'lost' ? 'Lost item preview' : 'Found item preview'}
@@ -424,7 +448,7 @@ export function BrowseItemsPage() {
                 </span>
               )}
               <div>
-                <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-500">Category</p>
+                <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-600">Category</p>
                 <p className="mt-0.5 text-sm font-bold text-navy-950">
                   {selectedCategory?.name ?? 'Other Items'}
                 </p>
@@ -433,28 +457,28 @@ export function BrowseItemsPage() {
 
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-line p-4">
-                <dt className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-500">
+                <dt className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-600">
                   <MapPin className="size-3.5" aria-hidden="true" />
                   Municipality or city
                 </dt>
                 <dd className="mt-1.5 text-sm font-semibold text-navy-950">{selectedItem.municipality}</dd>
               </div>
               <div className="rounded-xl border border-line p-4">
-                <dt className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-500">
+                <dt className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-600">
                   <CalendarDays className="size-3.5" aria-hidden="true" />
                   Date reported
                 </dt>
                 <dd className="mt-1.5 text-sm font-semibold text-navy-950">{formatDate(selectedItem.reportedAt)}</dd>
               </div>
               <div className="rounded-xl border border-line p-4 sm:col-span-2">
-                <dt className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-500">
+                <dt className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-600">
                   <Eye className="size-3.5" aria-hidden="true" />
                   General area
                 </dt>
                 <dd className="mt-1.5 text-sm font-semibold text-navy-950">{selectedItem.publicArea}</dd>
               </div>
               <div className="rounded-xl border border-line p-4 sm:col-span-2">
-                <dt className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-500">
+                <dt className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-slate-600">
                   <Tag className="size-3.5" aria-hidden="true" />
                   Sample reference
                 </dt>

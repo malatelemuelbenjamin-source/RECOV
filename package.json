@@ -2,7 +2,7 @@
   "name": "recovph",
   "private": true,
   "version": "0.1.0",
-  "description": "RECOVPH — Recovery All-in-One Lost & Found App. Phase 0 foundation.",
+  "description": "RECOVPH — Recovery All-in-One Lost & Found App. Phase 1 public website and UI preview.",
   "type": "module",
   "scripts": {
     "dev": "vite",
