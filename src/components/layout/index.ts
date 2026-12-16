@@ -5,6 +5,8 @@ export {
   type SidebarNavGroup,
   type SidebarNavItem,
 } from './AppSidebar';
+export { MainFooter } from './MainFooter';
+export { MainHeader } from './MainHeader';
+export { MobileNavigation, type MobileNavigationProps } from './MobileNavigation';
+export { PageContainer } from './PageContainer';
 export { PortalShell, type PortalShellProps } from './PortalShell';
-export { PublicFooter, type PublicFooterProps } from './PublicFooter';
-export { PublicHeader, type PublicHeaderProps } from './PublicHeader';

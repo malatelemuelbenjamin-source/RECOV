@@ -3,8 +3,8 @@
 @theme {
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-canvas: #f4f7fb;
-  --color-line: #dde6f0;
+  --color-canvas: #f5f8fa;
+  --color-line: #dbe5ec;
 
   --color-navy-50: #f2f6fb;
   --color-navy-100: #e4edf6;
@@ -18,22 +18,25 @@
   --color-navy-900: #102a43;
   --color-navy-950: #081a2f;
 
-  --color-trust-50: #eef6ff;
-  --color-trust-100: #d9ebff;
-  --color-trust-200: #bcdcff;
-  --color-trust-300: #8ec6ff;
-  --color-trust-400: #59a8fb;
-  --color-trust-500: #3289f0;
-  --color-trust-600: #1c6bd6;
-  --color-trust-700: #1754ae;
-  --color-trust-800: #17478b;
+  /* "trust" is the secondary teal scale. */
+  --color-trust-50: #f0fdfa;
+  --color-trust-100: #ccfbf1;
+  --color-trust-200: #99f6e4;
+  --color-trust-300: #5eead4;
+  --color-trust-400: #2dd4bf;
+  --color-trust-500: #14b8a6;
+  --color-trust-600: #0d9488;
+  --color-trust-700: #0f766e;
+  --color-trust-800: #115e59;
+  --color-trust-900: #134e4a;
 
-  --color-recovery-50: #ecfdf3;
-  --color-recovery-100: #d1fae1;
-  --color-recovery-200: #a7f3c6;
-  --color-recovery-500: #17a66c;
-  --color-recovery-600: #0f8758;
-  --color-recovery-700: #0d6c48;
+  /* Fresh green accent for recovery and success states. */
+  --color-recovery-50: #f0fdf4;
+  --color-recovery-100: #dcfce7;
+  --color-recovery-200: #bbf7d0;
+  --color-recovery-500: #22c55e;
+  --color-recovery-600: #16a34a;
+  --color-recovery-700: #15803d;
 
   --shadow-card: 0 1px 2px 0 rgb(8 26 47 / 0.04), 0 16px 40px -24px rgb(8 26 47 / 0.18);
   --shadow-float: 0 32px 80px -32px rgb(8 26 47 / 0.35);
@@ -45,7 +48,6 @@
   }
 
   body {
-    min-width: 320px;
     min-height: 100vh;
     margin: 0;
     background-color: var(--color-canvas);

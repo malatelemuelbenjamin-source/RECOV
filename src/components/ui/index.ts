@@ -16,5 +16,6 @@ export { ErrorState, type ErrorStateProps } from './ErrorState';
 export { FormActions, FormLayout, FormSection, type FormActionsProps, type FormSectionProps } from './FormLayout';
 export { Input, type InputProps } from './Input';
 export { LoadingState, type LoadingStateProps } from './LoadingState';
+export { Select, type SelectOption, type SelectProps } from './Select';
 export { StatusBadge, type StatusBadgeProps, type StatusKind } from './StatusBadge';
 export { Textarea, type TextareaProps } from './Textarea';

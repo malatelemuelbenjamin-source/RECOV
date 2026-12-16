@@ -1,6 +1,6 @@
 # RECOVPH System Architecture
 
-- **Status:** Phase 0 design baseline. Backend and application workflows are planned, not live.
+- **Status:** Phase 1 design baseline. The public website and UI previews exist; backend and application workflows are planned, not live.
 - **Last updated:** 2026-12-16
 - **Scope:** System boundaries, account model, authorization model, core future workflows, and architectural decisions for RECOVPH.
 
@@ -20,7 +20,7 @@ The long-term system must support:
 - Accountable platform administration.
 - Recovery statistics for participating institutions.
 
-Phase 0 builds only the frontend foundation, shared design system, and reviewed blueprints. It does not connect a live backend.
+Phase 0 built the frontend foundation, shared design system, and reviewed blueprints. Phase 1 adds the complete public website, reusable presentation components, and honest interface previews. Neither phase connects a live backend, and no public page collects or submits personal data.
 
 ## 2. Architecture at a glance
 
@@ -33,7 +33,7 @@ Phase 0 builds only the frontend foundation, shared design system, and reviewed 
                                │ HTTPS + Supabase JWT
                                ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ Supabase platform (planned, not connected in Phase 0)       │
+│ Supabase platform (planned, not connected in Phase 1)       │
 │                                                              │
 │  Auth ─────► auth.users (identities, sessions, email)        │
 │  PostgREST ─► PostgreSQL public schema                       │
@@ -45,7 +45,7 @@ Phase 0 builds only the frontend foundation, shared design system, and reviewed 
 │  Edge Functions ─► server-only tasks with service-role key   │
 └──────────────────────────────────────────────────────────────┘
 
-Optional, replaceable integrations (none required in Phase 0):
+Optional, replaceable integrations (none required in Phase 1):
 email delivery · in-app-only notifications first · static hosting
 ```
 
@@ -64,15 +64,15 @@ The browser never receives a Supabase secret or service-role key. Every privileg
 
 ## 4. Technology decisions
 
-| Area | Decision | Phase 0 state | Reason |
+| Area | Decision | Phase 1 state | Reason |
 | --- | --- | --- | --- |
 | UI runtime | React 19 | Installed and used | Component model with broad ecosystem support |
 | Build tool | Vite 8 | Installed and used | Fast dev server and small production build |
 | Language | TypeScript 5.9, strict | Installed and used | Type safety without adopting an unsupported TypeScript major for current lint tooling |
 | Styling | Tailwind CSS 4 with `@theme` tokens | Installed and used | Consistent brand tokens and small utility surface |
-| Routing | React Router 7 | Installed; only `/` and `*` rendered | Standard SPA routing for future portals |
+| Routing | React Router 7 | Installed; public routes, two redirects, preparation pages, and `*` rendered; portals planned | Standard SPA routing for future portals |
 | Backend | Supabase: Auth, PostgreSQL, Storage, Edge Functions | Client wrapper prepared; no project linked | Free-tier start, PostgreSQL RLS, built-in Auth |
-| Client data access | `@supabase/supabase-js` in `src/integrations/supabase` | Lazy client; never called by the public home page | Single browser boundary; returns `null` when not configured |
+| Client data access | `@supabase/supabase-js` in `src/integrations/supabase` | Lazy client; never called by any Phase 1 page | Single browser boundary; returns `null` when not configured |
 | Icons | Lucide React | Installed and used | Small, consistent outline icon set |
 | Typeface | Plus Jakarta Sans Variable via Fontsource | Bundled locally | Distinct civic-tech identity without a runtime CDN request |
 | Hosting | Static SPA hosting | Not selected or deployed | Choose a free static host at deployment approval |
@@ -84,14 +84,15 @@ TypeScript is pinned to the 5.9 line because the current `typescript-eslint` rel
 
 ### 5.1 Frontend application
 
-- `src/app` boots the app and loads global design tokens.
-- `src/routes` owns the router and the route plan. Only the public home page and a not-found fallback are active.
-- `src/pages` owns route-level composition.
+- `src/app` boots the app, mounts the router and scroll restoration, and loads global design tokens.
+- `src/routes` owns the router and the route plan. Phase 1 renders the public routes, two redirects, and a not-found fallback.
+- `src/pages` owns route-level composition for the public pages.
 - `src/components/ui` owns reusable, domain-neutral controls.
-- `src/components/layout` owns public shell pieces and a reusable portal shell. The portal shell is not mounted yet.
-- `src/features/*` owns future domain code. In Phase 0, feature folders contain scope notes and authentication-related type unions only.
-- `src/integrations/supabase` is the only place that creates a Supabase client.
-- `src/services` will own typed data-access functions starting in later phases.
+- `src/components/layout` owns the public shell (`MainHeader`, `MobileNavigation`, `MainFooter`, `PageContainer`) and a reusable portal shell. The portal shell is not mounted yet.
+- `src/components/common` owns reusable public presentation components such as the hero, cards, filters, page intro, section heading, and legal layout.
+- `src/features/*` owns future domain code. In Phase 1, feature folders still contain only scope notes and authentication-related type unions.
+- `src/integrations/supabase` is the only place that creates a Supabase client. No Phase 1 page calls it.
+- `src/services` will own typed data-access functions starting in Phase 2.
 
 ### 5.2 Supabase services (planned)
 
@@ -106,7 +107,7 @@ TypeScript is pinned to the 5.9 line because the current `typescript-eslint` rel
 
 ### 5.3 Optional external integrations
 
-None are required in Phase 0. Future optional integrations are limited to replaceable providers for transactional email, abuse protection, or hosting. No paid AI, mapping, SMS, analytics, or messaging service is part of the baseline. Any provider must be approved before activation and kept behind a service boundary.
+None are required in Phase 1. Future optional integrations are limited to replaceable providers for transactional email, abuse protection, or hosting. No paid AI, mapping, SMS, analytics, or messaging service is part of the baseline. Any provider must be approved before activation and kept behind a service boundary.
 
 ## 6. Account types and authority model
 
@@ -139,7 +140,7 @@ Rules:
 
 ## 7. Permission model
 
-Permissions combine role-based access control (RBAC), organization scope, and resource ownership. The matrix is the target policy model for Phase 1 RLS and RPC design; it is not implemented in Phase 0.
+Permissions combine role-based access control (RBAC), organization scope, and resource ownership. The matrix is the target policy model for Phase 2 RLS and RPC design; it is not implemented in Phase 1.
 
 Legend: **Yes** = allowed · **Scoped** = allowed only for the actor's own record, active organization, or assigned queue, with audit where noted · **No** = denied.
 
@@ -234,13 +235,13 @@ The full route plan is in `src/routes/route-plan.ts` and is summarized here:
 
 | Area | Planned paths | Status |
 | --- | --- | --- |
-| Public | `/`, `/about`, `/how-it-works`, `/lost-items`, `/found-items`, `/contact`, `/privacy`, `/terms` | `/` implemented; rest planned |
-| Authentication | `/login`, `/register`, `/forgot-password` | Planned for Phase 1 |
-| Citizen portal | `/dashboard`, `/my-reports`, `/my-claims`, `/notifications`, `/profile` | Planned for Phases 1–3 |
+| Public | `/`, `/how-it-works`, `/browse-items`, `/categories`, `/about`, `/organizations`, `/contact`, `/privacy`, `/terms`, `/get-started` (plus `/lost-items` and `/found-items` redirects) | Implemented in Phase 1; `/browse-items` is a labeled sample preview with no live data |
+| Authentication | `/login`, `/register`, `/forgot-password` | `/login` is an informational preparation page in Phase 1; real authentication is planned for Phase 2 |
+| Citizen portal | `/dashboard`, `/my-reports`, `/my-claims`, `/notifications`, `/profile` | Planned for Phases 2–3 |
 | Organization portal | `/organization`, `/organization/reports`, `/organization/recovery`, `/organization/members`, `/organization/analytics` | Planned for Phase 4 |
 | Admin portal | `/admin`, `/admin/users`, `/admin/organizations`, `/admin/reports`, `/admin/audit-logs` | Planned for Phase 4 |
 
-Only `/` and the not-found fallback are mounted in `src/routes/index.tsx`. Planned paths do not render placeholder screens. Login links are intentionally absent until working authentication exists.
+Phase 1 mounts the public routes, two redirects, and the not-found fallback in `src/routes/index.tsx`. The `/get-started` and `/login` pages are informational only: they contain no report form, password field, or sign-in action. Planned portal paths do not render placeholder screens. The header Login link opens the preparation page until working authentication exists.
 
 ## 12. Free-tier policy
 
@@ -252,7 +253,7 @@ Only `/` and the not-found fallback are mounted in `src/routes/index.tsx`. Plann
 - **Vendor boundaries:** Optional providers sit behind `src/services` or Edge Functions so they can be replaced without rewriting domain logic.
 - **No paid activation:** No paid service is activated without user approval.
 
-Free-tier limits and pause policies change. Confirm current limits in the provider dashboard before Phase 1.
+Free-tier limits and pause policies change. Confirm current limits in the provider dashboard before Phase 2.
 
 ## 13. Non-functional requirements
 
@@ -263,11 +264,11 @@ Free-tier limits and pause policies change. Confirm current limits in the provid
 | Privacy | Data minimization, purpose limitation, private-by-default evidence, retention schedule, account deletion workflow |
 | Security | Deny-by-default RLS, least privilege, audited privileged actions, no client secrets |
 | Performance | Small initial bundle; heavy dependencies require justification; public discovery views indexed for common filters |
-| Compatibility | Current evergreen browsers; no legacy browser polyfills in Phase 0 |
+| Compatibility | Current evergreen browsers; no legacy browser polyfills in Phase 1 |
 | Observability | Supabase logs plus application audit logs; no paid analytics in the baseline |
 | Maintainability | Strict TypeScript, ESLint, typed feature boundaries, documentation for each architectural decision |
 
-No formal accessibility audit, penetration test, or load test has been performed in Phase 0.
+No formal accessibility audit, penetration test, or load test has been performed in Phase 1. Phase 1 was checked with browser interaction tests, keyboard checks, and responsive overflow checks only.
 
 ## 14. Architectural decisions
 
@@ -278,16 +279,16 @@ No formal accessibility audit, penetration test, or load test has been performed
 | ADR-003 | Model authority as platform role plus organization membership plus organization type | Supports nine account types without a second membership system | UI must derive labels; policies must join through helpers |
 | ADR-004 | Keep the 15-table normalized model | Clear responsibility per entity, avoids duplicate report/claim tables | Some views and RPCs are required for safe access |
 | ADR-005 | Use public read-only views for discovery and revoke direct anonymous table access | Prevents accidental exposure of private columns | Views must be reviewed whenever a table changes |
-| ADR-006 | Store private claim answers in a restricted column, not in public JSON | Avoids exposing ownership evidence through normal selects | Column-level revoke plus RPC-only access must be tested in Phase 1 |
-| ADR-007 | Keep Phase 0 to a single real public page | Prevents fake portals and placeholder records | Future route paths exist only in the plan until implemented |
+| ADR-006 | Store private claim answers in a restricted column, not in public JSON | Avoids exposing ownership evidence through normal selects | Column-level revoke plus RPC-only access must be tested in Phase 3 |
+| ADR-007 | Keep each phase honest about what is live | Prevents fake portals, fake records, and placeholder submissions | Phase 1 routes are public pages, preparation pages, or labeled sample previews; future portal paths exist only in the plan until implemented |
 | ADR-008 | No mandatory paid integration | Keeps the platform viable for small LGUs and institutions | Some conveniences (automatic SMS, paid maps, AI) are intentionally absent |
 
 ## 15. Risks and open decisions
 
 | Risk or decision | Impact | Plan |
 | --- | --- | --- |
-| No live Supabase project yet | Auth, RLS, and storage cannot be tested | Connect a free project after Phase 0 approval; keep client unconfigured until then |
-| RLS policy mistakes | Cross-user or cross-organization data exposure | Use helper functions, default-deny grants, and negative tests for anon, cross-user, and cross-org access in Phase 1 |
+| No live Supabase project yet | Auth, RLS, and storage cannot be tested | Connect a free project after Phase 1 approval; keep client unconfigured until then |
+| RLS policy mistakes | Cross-user or cross-organization data exposure | Use helper functions, default-deny grants, and negative tests for anon, cross-user, and cross-org access in Phase 2 |
 | Verification answers in a table column | A broad select could leak evidence | Revoke column access from API roles, expose only through audited RPC, and test with the anon and authenticated keys |
 | Public image storage | Re-encoded photos may still reveal private context | Manual review before publication when needed; allow removal; never allow SVG/HTML; private bucket for claim evidence |
 | Supabase free-tier inactivity and quotas | Project may pause; storage can fill | Document current limits, add orphan cleanup, compress images, and review usage before pilot |

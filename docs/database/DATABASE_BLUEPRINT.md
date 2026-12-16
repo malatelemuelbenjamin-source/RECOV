@@ -1,6 +1,6 @@
 # RECOVPH Database Blueprint
 
-- **Status:** Design blueprint only. No SQL migration has been created or applied. No Supabase project is connected.
+- **Status:** Design blueprint only. No SQL migration has been created or applied. No Supabase project is connected. Phase 1 added the public UI category system; live database work starts in Phase 2.
 - **Last updated:** 2026-12-16
 - **Target:** Supabase PostgreSQL with Row Level Security (RLS)
 - **Scope:** 15 application tables, enums, relationships, access rules, sensitive fields, validation rules, public views, and restricted functions.
@@ -17,7 +17,7 @@ Related documents: [System architecture](../architecture/SYSTEM_ARCHITECTURE.md)
 6. No client role may set its own role, verification status, review decision, or audit metadata without a restricted function.
 7. No public query receives ownership answers, exact hand-over locations, invitation token hashes, or private internal notes.
 8. Validation is enforced three times where practical: HTML form constraints, restricted RPC checks, and database constraints. The database is the final authority.
-9. Destructive operations are not part of Phase 0. Archiving is preferred over deleting organizations, reports, cases, and audit history.
+9. Destructive operations are not part of Phase 1. Archiving is preferred over deleting organizations, reports, cases, and audit history.
 10. Enum values and status transitions are enforced by a transition function, not only by the UI.
 
 ## 2. Conventions
@@ -248,7 +248,7 @@ Cardinality notes:
   - Read-only for `anon` and `authenticated` through `public_item_categories`, which exposes active categories only.
   - Platform administrators create/update categories through an audited RPC. Super administrators may deactivate or rename; hard delete is blocked when referenced (`ON DELETE RESTRICT`) and is not exposed through the API.
 - **Sensitive information:** None expected. Descriptions must not include personal data.
-- **Validation rules:** Slug regex `^[a-z0-9]+(?:-[a-z0-9]+)*$`; `name` and `slug` unique; `is_active = false` hides the category from new reports but leaves existing reports intact; a report in a category with `default_visibility = 'private'` must have `visibility = 'private'` (trigger on report insert/update); `updated_at` trigger. Initial seed set is reviewed in Phase 1 (for example: wallet, phone, electronics, bag, keys, jewelry, documents, government ID, school ID, clothing, books, umbrella, other). Categories for IDs and documents must default to `private`.
+- **Validation rules:** Slug regex `^[a-z0-9]+(?:-[a-z0-9]+)*$`; `name` and `slug` unique; `is_active = false` hides the category from new reports but leaves existing reports intact; a report in a category with `default_visibility = 'private'` must have `visibility = 'private'` (trigger on report insert/update); `updated_at` trigger. The initial seed set is reviewed in Phase 2 and is aligned with the 12 Phase 1 UI categories: mobile phones and electronics, wallets and money, bags and luggage, identification cards and documents, keys, jewelry and accessories, clothing, books and school supplies, vehicles and accessories, personal belongings, pets and animals, and other items. Categories for IDs and documents must default to `private`.
 - **Indexes:** Unique `slug`; unique `name`; `(is_active, sort_order)`.
 
 ### 5.6 `lost_reports`
@@ -579,7 +579,7 @@ Cardinality notes:
   - Security-definer functions/triggers owned by the migration role write logs. `service_role` is used only by audited server maintenance and never in the browser.
   - Platform administrators and super administrators read through a restricted read-only view/policy. No API path can update or delete logs. Organization-scoped audit views are deferred until a concrete need is reviewed.
 - **Sensitive information:** Actor identity, organization scope, and metadata. Never write passwords, tokens or hashes, verification answers, exact hand-over locations, raw IP addresses, or full request bodies. Metadata should contain field names and previous/new status values, not private content.
-- **Validation rules:** Action/entity regex; `metadata` JSON object ≤2,048 bytes; append-only trigger blocks `UPDATE` and `DELETE`; `created_at` server-set; `actor_role` snapshot; transactions that perform high-risk actions must insert the audit row in the same transaction so a failed audit write rolls back the action. Audited action list for Phase 1–4: role changes, organization create/verify/suspend/archive, invitation create/accept/revoke, member role/status changes, claim verification viewed, claim review, case create/schedule/cancel/complete, turnover completed, report flag resolution, platform user suspension, category changes, and account deletion requests.
+- **Validation rules:** Action/entity regex; `metadata` JSON object ≤2,048 bytes; append-only trigger blocks `UPDATE` and `DELETE`; `created_at` server-set; `actor_role` snapshot; transactions that perform high-risk actions must insert the audit row in the same transaction so a failed audit write rolls back the action. Audited action list for Phase 2–4: role changes, organization create/verify/suspend/archive, invitation create/accept/revoke, member role/status changes, claim verification viewed, claim review, case create/schedule/cancel/complete, turnover completed, report flag resolution, platform user suspension, category changes, and account deletion requests.
 - **Indexes:** `(created_at DESC)`; `(actor_id, created_at DESC)`; `(entity_type, entity_id, created_at DESC)`; `(organization_id, created_at DESC)`.
 
 ## 6. RLS and privilege model
@@ -669,7 +669,7 @@ View rules:
 | `update_lost_report_status(...)`, `update_found_report_status(...)` | Owner/finder; org manager+; platform operator | Validates transition, sets closure fields, events | `lost_report.status_changed` / `found_report.status_changed` |
 | `create_organization(...)` | Platform administrator | Inserts organization and founding admin invitation | `organization.created` |
 
-All RPCs are `SECURITY DEFINER`, `SET search_path = ''`, validate `auth.uid()` and account status, reject unknown parameters, use row locks where state transitions could race, and raise safe error messages without leaking other users' data. `EXECUTE` is revoked from `PUBLIC` and granted explicitly. None of these functions exists in Phase 0.
+All RPCs are `SECURITY DEFINER`, `SET search_path = ''`, validate `auth.uid()` and account status, reject unknown parameters, use row locks where state transitions could race, and raise safe error messages without leaking other users' data. `EXECUTE` is revoked from `PUBLIC` and granted explicitly. None of these functions exists in Phase 1.
 
 ## 7. Validation and data-quality rules across tables
 
@@ -683,7 +683,7 @@ All RPCs are `SECURITY DEFINER`, `SET search_path = ''`, validate `auth.uid()` a
 - **Soft deletion and retention:** Archive organizations and close reports; do not hard-delete history with audit value. Retention jobs run server-side with defined cutoff rules from the security plan.
 - **Test data:** Never seed fake citizen identities, fake reports, or fake turnover records into a shared or production project. Use synthetic fixtures only in local tests and label them clearly.
 
-## 8. Proposed migration order for Phase 1
+## 8. Proposed migration order for Phase 2
 
 1. Create enums and utility functions (`set_updated_at`, `generate_reference_code`, private helpers).
 2. Create `profiles`, `organizations`, `organization_members`, `organization_invitations`, `item_categories` with constraints and indexes.
@@ -698,9 +698,9 @@ All RPCs are `SECURITY DEFINER`, `SET search_path = ''`, validate `auth.uid()` a
 11. Seed only reviewed category rows and a synthetic local test fixture set.
 12. Run negative RLS tests before connecting a production project.
 
-No migration in this order has been run in Phase 0.
+No migration in this order has been run in Phase 1.
 
-## 9. Open database decisions for Phase 1
+## 9. Open database decisions for Phase 2
 
 | Decision | Why it matters | Recommended default |
 | --- | --- | --- |
@@ -712,9 +712,10 @@ No migration in this order has been run in Phase 0.
 | Audit trigger coverage | Triggers can be bypassed by table owners; RPC-only covers normal API use | Write audit inside every security-definer action plus selected table triggers for defense-in-depth |
 | Phone verification | Not required for core recovery | Deferred; email is the identity channel |
 
-## 10. Phase 0 confirmation
+## 10. Phase 1 confirmation
 
 - No Supabase project is linked.
 - `supabase/migrations/` contains only a README.
 - No SQL, migration, seed, or database command has been executed.
+- The 12 UI categories exist only as static presentation constants in `src/constants/item-categories.ts`; they are not database rows.
 - `.env.example` contains names only; no credentials exist in the repository.

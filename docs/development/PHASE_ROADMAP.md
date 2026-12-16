@@ -1,96 +1,120 @@
 # RECOVPH Phase Roadmap
 
-- **Status:** Phase 0 complete for review. Phase 1 has not started.
+- **Status:** Phase 0 complete and preserved. Phase 1 (public website and UI/UX) complete for review. Phase 2 has not started.
 - **Last updated:** 2026-12-16
-- **Approval gate:** Do not begin Phase 1 until the user explicitly approves Phase 0.
+- **Approval gate:** Do not begin Phase 2 until the user explicitly approves Phase 1.
 
 No calendar dates are committed. Each phase ends with a review gate.
 
-## Phase 0 — Foundation (current)
+> **Phase numbering note:** At the start of Phase 1, the roadmap was revised so that the public website and UI/UX work has its own phase. The former Phase 1 (identity and organizations) and Phase 2 (reporting, discovery, and notifications) are now combined into **Phase 2**. Phase 3 (matching, claims, and recovery) and Phase 4 (organization/admin operations and pilot) keep their scope and numbers. Architecture, database, and security documents use this revised numbering.
+
+## Phase 0 — Foundation (complete)
 
 **Goal:** Establish a reviewable, buildable, and secure foundation for a production-oriented lost-and-found platform.
 
 ### Delivered
 
 - Vite + React + TypeScript project with strict TypeScript, ESLint, Tailwind CSS 4, and a production build.
-- Brand identity and design tokens: deep navy, trust blue, recovery green, amber warning, red error, plus the RECOVPH wordmark and recovery-loop mark.
-- Responsive public home page that explains the product honestly as a Phase 0 foundation. It contains no fake stats, fake reports, or fake integrations.
-- A not-found page for unsupported paths.
-- Shared UI components: buttons, inputs, textarea, form layout, cards, badges and status labels, dialog, data table, loading state, empty state, error state, brand logo, public header/footer, and future portal shell with sidebar and header.
-- Architecture folder structure, including feature folders with scope notes for future phases.
-- Prepared Supabase browser client wrapper. It reads public configuration only, returns `null` when not configured, and is never called by the current page.
-- Future route plan in `src/routes/route-plan.ts`; only `/` and `*` are rendered.
+- Brand identity and design tokens, plus the RECOVPH wordmark and recovery-loop mark.
+- Shared UI primitives: buttons, inputs, textarea, form layout, cards, badges and status labels, dialog, data table, loading state, empty state, error state, brand logo, and a reusable portal shell with sidebar and header.
+- Architecture folder structure, including feature folders with scope notes.
+- Prepared Supabase browser client wrapper. It reads public configuration only, returns `null` when not configured, and is never called by public pages.
+- Future route plan in `src/routes/route-plan.ts`.
 - `.env.example` with names only. No credentials exist.
 - Documentation: system architecture, project structure, 15-table database blueprint, security plan, phase roadmap, and environment setup.
 - `supabase/migrations/` and `supabase/functions/` placeholders with rules; no SQL or function is deployed.
 
-### Phase 0 acceptance criteria
+Phase 0 was reviewed, committed as `b1cfedc`, and pushed to the `main` branch of `malatelemuelbenjamin-source/RECOV`. Its architecture, token pipeline, UI primitives, portal shell, Supabase boundary, and database/security blueprints are preserved in Phase 1.
+
+## Phase 1 — Core Platform & UI/UX (complete for review)
+
+**Goal:** Build the complete public website, design system, reusable components, and honest interface previews without authentication, backend functionality, or fake records.
+
+### Delivered
+
+- **Design system:** deep navy primary, teal secondary (`trust-*` token scale), fresh green accent (`recovery-*` scale), light canvas, Plus Jakarta Sans, shared card/button/badge/field primitives. `Button` now supports React Router `Link` through `to`.
+- **Reusable components:** `MainHeader`, `MobileNavigation`, `MainFooter`, `PageContainer`, `HeroSection`, `FeatureCard`, `CategoryCard`, `ItemCard`, `OrganizationCard`, `HowItWorksStep`, `SearchBar`, `FilterPanel`, `EmptyState`, `LoadingState`, `ErrorState`, `CallToAction`, plus supporting `PageIntro`, `SectionHeading`, and legal layout helpers. `Select` was added as a UI primitive.
+- **Public pages:**
+  - `/` Home with hero, four-step journey, eight proposed capabilities, six featured categories, community impact, eight organization types, and a closing call to action.
+  - `/how-it-works` with the proposed A–D journey, privacy guidance, planned public/private data lists, and a keyboard-accessible FAQ using native `<details>`.
+  - `/browse-items` with Lost/Found tabs (arrow, Home, and End key support), search, category, municipality, and date filters, reset, loading state, empty and no-result states, deep-link query parameters, and an accessible detail dialog. The preview is off by default; sample cards are local-only and labeled "Sample preview".
+  - `/categories` with all 12 categories and planned visibility principles.
+  - `/about` with mission, vision, problem statement, community approach, civic objectives, long-term outcomes, and a project-independence statement.
+  - `/organizations` with all 8 organization types, proposed benefits and participation model, a five-step proposed process, a static planned-portal layout, and an inquiry link to the contact page.
+  - `/contact` with Full Name, Email, Subject, and Message; local validation; focus on the first invalid field; subject preselection from `?subject=organization`; and a clear notice that nothing was sent or saved.
+  - `/privacy` and `/terms` as clearly marked drafts with draft notices and no claim of independent legal certification.
+  - `/get-started` and `/login` as informational preparation pages. Lost/Found hero actions use `?intent=lost` and `?intent=found`.
+  - Not-found page inside the shared public layout.
+- **Redirects:** `/lost-items` → `/browse-items?type=lost`; `/found-items` → `/browse-items?type=found`.
+- **Navigation:** header and mobile navigation with active states, login/get-started entries, footer link groups, skip links, scroll-to-top on route change, and hash-aware scrolling for draft policy contents.
+- **Accessibility:** semantic landmarks, one `h1` per page, labels for all fields, keyboard-operable tabs, FAQ, mobile drawer, and dialogs, visible focus styles, reduced-motion support, and descriptive button labels.
+- **Documentation and route plan:** route plan marks public pages as implemented or preview; feature folders and architecture docs use the revised phase numbering.
+
+### Phase 1 acceptance criteria
 
 | Criterion | Status | Evidence |
 | --- | --- | --- |
-| Project workspace is configured | Met | Repository files, package.json, lockfile, Git ignore rules |
-| Framework and dependencies are established | Met | React, Vite, TypeScript, Tailwind, React Router, Supabase JS, Lucide, Fontsource; see `package.json` |
-| Application source structure exists | Met | `src/` matches [PROJECT_STRUCTURE.md](../architecture/PROJECT_STRUCTURE.md) |
-| Architecture documentation exists | Met | `docs/architecture/SYSTEM_ARCHITECTURE.md`, `PROJECT_STRUCTURE.md` |
-| Database blueprint exists | Met | `docs/database/DATABASE_BLUEPRINT.md`, 15 tables |
-| Security plan exists | Met | `docs/security/SECURITY_PLAN.md` |
-| Future route architecture exists | Met | `src/routes/route-plan.ts` plus architecture doc |
-| Environment example exists | Met | `.env.example`, names only |
-| No exposed credentials exist | Met | No `.env*` besides `.env.example`; repository/bundle scan in Phase 0 verification |
-| Development environment is functional | Met | Dependencies installed; Vite dev server and production build work |
-| Available build checks pass | Met | `npm run typecheck`, `npm run lint`, `npm run build`; see setup doc for results |
-| Remaining setup requirements are documented | Met | Sections below and `ENVIRONMENT_SETUP.md` |
+| Homepage loads with required content and honest coming-soon notes | Met | Browser check; hero, journey, features, categories, impact, organizations, CTA, footer |
+| All public navigation and footer links work | Met | All six header links and all footer links checked in the browser; routes return the expected pages |
+| Mobile navigation opens and closes | Met | Opens as a modal drawer, traps focus, closes on Escape, returns focus, closes on link click |
+| How It Works page loads and FAQ expands | Met | Mouse and keyboard activation tested |
+| Browse Items loads with honest empty state | Met | Default state shows no live reports and zero sample cards |
+| Tabs, search, filters, reset, loading, and no-result states behave correctly | Met | 12 sample cards; 6 per tab; filtered counts and no-result reset verified; keyboard tab navigation verified |
+| Item detail preview layout works accessibly | Met | Dialog opens from a card, has no claim action, closes on Escape, returns focus |
+| About, Categories, Organizations, and Contact pages load | Met | Route sweep with headings, titles, and zero console errors |
+| Contact form validates inputs | Met | Empty, invalid email, short message, and valid cases tested; first invalid field receives focus; nothing sent |
+| Responsive layouts work with no horizontal overflow | Met | Routes checked at 320, 390, 768, 1024, and 1280 px widths |
+| No broken images or console errors | Met | Zero broken images; zero console errors or warnings during browser checks |
+| No misleading fake functionality | Met | No auth, reports, claims, records, messages, or partnerships are created or implied |
+| Production build succeeds | Met | `npm run typecheck`, `npm run lint`, and `npm run build` pass |
 
-### Explicitly not in Phase 0
+### Explicitly not in Phase 1
 
-- Real sign-in, registration, password recovery, or sessions.
+- Real sign-in, registration, password recovery, sessions, or user profiles.
 - Supabase project connection, SQL migrations, RLS policies, or storage buckets.
-- Lost/found report forms, public item lists, or search.
-- Matching, claims, recovery cases, events, or turnover records.
-- Organization or admin portals, notifications, analytics, or audit screens.
-- Email/SMS delivery, mapping, AI, deployment, or paid services.
-- Automated tests. The build, typecheck, and lint checks are the Phase 0 validation.
+- Real lost/found report forms, live public reports, or live search.
+- Matching, ownership claims, recovery cases, events, or turnover records.
+- Organization or admin portals, organization verification, notifications delivery, analytics, or audit screens.
+- Contact message delivery or storage.
+- Deployment, production hosting, or domain setup.
+- Automated tests. Phase 1 validation uses typecheck, lint, production build, and browser checks.
+- Final legal review of policy drafts.
 
-## Remaining setup before Phase 1 starts
+## Remaining setup before Phase 2 starts
 
-1. **User approval:** Explicit approval of Phase 0 and its architecture, database, and security plans.
+1. **User approval:** Explicit approval of Phase 1 and its public website, components, and previews.
 2. **Supabase free project:** Create a project at the provider dashboard and choose the nearest available region to the Philippines.
 3. **Local credentials:** Put the project URL and publishable/anon key in `.env.local` using `.env.example` as the template. Never put a service-role key in a `VITE_` variable.
-4. **Auth settings:** Confirm email provider, email verification, password policy, redirect URLs, and rate limits when Phase 1 begins.
-5. **Category seed review:** Approve the initial category list and which categories default to `private` (IDs, documents, and similar sensitive items must be private).
+4. **Auth settings:** Confirm email provider, email verification, password policy, redirect URLs, and rate limits when Phase 2 begins.
+5. **Category seed review:** Approve the 12 category IDs in `src/constants/item-categories.ts` as the seed basis, and confirm which categories default to `private` (IDs, documents, and similar sensitive items must be private).
 6. **Retention approval:** Review the draft retention schedule in the security plan with the project owner/privacy lead.
-7. **Contact and policy owner:** Designate who owns privacy requests, incident response, and moderation before any public pilot.
-8. **Hosting later:** Select a free static host and production domain at deployment approval, not in Phase 0.
+7. **Contact and policy owner:** Designate who owns privacy requests, incident response, and moderation, and decide the public contact channel before any live submission is enabled.
+8. **Hosting later:** Select a free static host and production domain at deployment approval, not in Phase 1.
 
-## Phase 1 — Identity, profiles, and organizations
+## Phase 2 — Identity, accounts, reporting, discovery, and notifications
 
-**Goal:** Establish real accounts and organization membership on a tested RLS foundation. No reports or claims yet.
+**Goal:** Establish real accounts on a tested RLS foundation, then let citizens and verified organizations create reports and let the public discover published items without exposing private data. No claims or recovery workflows yet.
 
 ### Scope
 
 - Create reviewed Supabase migration(s) from the [database blueprint](../database/DATABASE_BLUEPRINT.md) for all 15 tables, enums, indexes, triggers, and helper functions.
-- Enable RLS; create public/read-safe views, table/column privileges, and restricted functions needed for Phase 1.
+- Enable RLS; create public/read-safe views, table/column privileges, and restricted functions.
 - Seed only approved `item_categories`; no fabricated users or reports.
-- Supabase Auth configuration and client wiring.
-- Implement real routes:
-  - `/login`
-  - `/register`
-  - `/forgot-password`
-  - `/profile`
-- Profile bootstrap on sign-up; display name, optional phone, avatar placeholder if approved, password change, sign-out, session handling.
-- Account status checks; suspended or pending-deletion accounts cannot act.
-- Organization administration foundation:
-  - Create organization through audited platform function.
-  - Invite staff or administrators with hashed, expiring, email-bound tokens.
-  - Accept invitation; change role; suspend/remove members; last-admin guard.
-  - Organization profile editing for organization administrators.
-- Citizen-facing route shell for `/dashboard` only if it shows real Phase 1 account data; otherwise keep it planned.
-- Update `route-plan.ts` statuses for implemented routes.
-- Add automated negative RLS tests for the Phase 1 security checklist.
+- Supabase Auth configuration and client wiring: `/login`, `/register`, `/forgot-password`, `/profile`, session handling, and profile bootstrap.
+- Organization administration foundation: audited creation, hashed expiring invitations, role changes, suspension/removal, and last-admin guard.
+- Lost and found report forms with validation, reference code generation, status controls, organization linkage, and photo upload processing.
+- Public discovery through safe views: live data on `/browse-items` replacing the sample-only preview, with search, filters, pagination, and clear status labels.
+- Citizen routes: `/dashboard`, `/my-reports`, `/notifications`, with real data.
+- In-app notifications for matches and report status changes (no private content).
+- Report flag submission and basic moderation workflow.
+- Finalize and review the Privacy Policy and Terms of Service before public launch.
+- Contact message delivery through an approved, replaceable channel if selected.
+- Add non-destructive retention job scaffolding for orphan uploads and expired pending data.
+- Automated negative RLS and upload tests; update `route-plan.ts` statuses.
 
 ### Out of scope
 
-Lost/found reports, public item listings, matching, claims, cases, turnover, organization portal screens, admin console screens, uploads, notifications delivery.
+Claims, ownership answers, matching review UI, recovery cases, turnover, organization portal screens, admin console screens, analytics dashboards.
 
 ### Exit criteria
 
@@ -99,40 +123,12 @@ Lost/found reports, public item listings, matching, claims, cases, turnover, org
 - RLS negative tests pass for anon, cross-user, and cross-organization access.
 - Invitation acceptance and last-admin guard are tested.
 - Platform role escalation is blocked and audited.
-- `.env.example`, docs, and route plan are updated.
-- Typecheck, lint, build, and new security tests pass.
-- No paid service is required.
-
-## Phase 2 — Reporting, discovery, and notifications
-
-**Goal:** Let citizens and verified organizations create reports and let the public discover published items without exposing private data.
-
-### Scope
-
-- Lost report and found report forms with validation, reference code generation, status controls, and organization linkage.
-- Photo upload pipeline with private quarantine, content validation, metadata stripping, re-encoding, and public/private bucket policies.
-- Public pages: `/about`, `/how-it-works`, `/lost-items`, `/found-items`, `/contact`, `/privacy`, `/terms`.
-- Public discovery through safe views: search, filters for category/date/coarse location, pagination, and clear status labels.
-- Citizen routes: `/dashboard`, `/my-reports`, `/notifications`, with real data.
-- In-app notifications for matches and report status changes (no private content).
-- Report flag submission and basic moderation workflow.
-- Privacy notice and terms reviewed before public launch.
-- Consider optional CAPTCHA and RPC rate limits based on observed abuse.
-- Add non-destructive retention job scaffolding for orphan uploads and expired pending data.
-
-### Out of scope
-
-Claims, ownership answers, matching review UI, recovery cases, turnover, org analytics, admin console.
-
-### Exit criteria
-
 - Public views never return private notes, exact locations, owner/finder IDs, or answers.
 - Upload tests reject executable, mismatched, oversized, and SVG/SVG-like inputs and remove EXIF/GPS.
 - Owners can edit only allowed fields and cannot forge statuses or reference codes.
 - Staff of one organization cannot read another organization's linked reports.
-- Public pages are responsive and keyboard-accessible; privacy and terms are published.
-- Typecheck, lint, build, and RLS/upload tests pass.
-- Free-tier storage usage is measured on test data.
+- `.env.example`, docs, and the route plan are updated.
+- Typecheck, lint, build, and security tests pass.
 
 ## Phase 3 — Matching, claims, and recovery
 
@@ -146,8 +142,8 @@ Claims, ownership answers, matching review UI, recovery cases, turnover, org ana
 - Reviewer workflow: read verification answers through audited RPC, approve, reject, or request information.
 - Recovery cases, events timeline, scheduling, assignment, rescheduling, cancellation, and claimant notifications.
 - `complete_turnover` RPC with immutable turnover record, case closure, report updates, event, audit, and notification in one transaction.
-- Citizen routes: `/my-claims`, updated `/dashboard`, claim detail views.
-- Organization recovery case views as reusable feature components (final portal navigation may land in Phase 4).
+- Citizen routes: `/my-claims`, updated `/dashboard`, and claim detail views.
+- Organization recovery case views as reusable feature components (final portal navigation lands in Phase 4).
 - Verification-answer retention job and access review.
 
 ### Out of scope
@@ -167,7 +163,7 @@ Full organization portal, analytics dashboards, admin console, account deletion 
 
 ## Phase 4 — Organization and admin operations, hardening, and pilot readiness
 
-**Goal:** Turn the foundation into an operable pilot platform with institutional tools, governance, and deployment hardening.
+**Goal:** Turn the platform into an operable pilot service with institutional tools, governance, and deployment hardening.
 
 ### Scope
 
@@ -187,7 +183,7 @@ Full organization portal, analytics dashboards, admin console, account deletion 
 - Organization verification/suspension, user suspension, flag resolution, category management, and audit review.
 - Super-admin-only platform role management with last-admin guard and MFA enforcement.
 - Account deletion and data export workflow through a server-only Edge Function.
-- Retention cleanup jobs for all data classes, with manual runbook.
+- Retention cleanup jobs for all data classes, with a manual runbook.
 - Production hosting selection and configuration with HTTPS and security headers.
 - Replaceable auth email delivery chosen and approved if needed for production; no paid activation without approval.
 - Accessibility review, responsive QA, error logging without PII, backup/restore rehearsal, and incident response contacts.

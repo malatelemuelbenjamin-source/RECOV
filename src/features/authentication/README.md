@@ -1,10 +1,10 @@
-# Authentication (planned — Phase 1)
+# Authentication (planned — Phase 2)
 
 Owns future sign-in, registration, password recovery, session-aware profile bootstrap, and account types.
 
-Phase 0 contains only `types.ts` (account type and role unions) and the prepared Supabase browser client in `src/integrations/supabase`. No login, session, or profile record exists yet.
+Phase 1 contains only `types.ts` (account type and role unions), the `/login` informational preparation page, and the prepared Supabase browser client in `src/integrations/supabase`. No login form, session, or profile record exists yet, and no password is collected or stored.
 
-Rules for Phase 1:
+Rules for Phase 2:
 
 - Use Supabase Auth for identity. Never store passwords in application tables.
 - Create citizen profiles through a restricted trigger or server-side function. Never accept a role from sign-up metadata as authorization.

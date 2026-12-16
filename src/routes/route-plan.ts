@@ -1,6 +1,6 @@
 export type RouteArea = 'public' | 'authentication' | 'citizen' | 'organization' | 'administration';
 
-export type RouteStatus = 'implemented' | 'planned';
+export type RouteStatus = 'implemented' | 'preview' | 'planned';
 
 export interface RoutePlanItem {
   path: string;
@@ -18,99 +18,135 @@ export interface RoutePlanGroup {
 }
 
 /**
- * Future route specification for RECOVPH.
- * Only the "/" route and the not-found fallback are rendered in Phase 0.
- * Planned entries must not be turned into placeholder portals or fake records.
+ * Route specification for RECOVPH.
+ *
+ * Phase 1 renders the public routes marked "implemented" or "preview".
+ * "preview" means the page or UI exists but has no live data or backend
+ * process behind it. "planned" routes must not be turned into placeholder
+ * portals or fake records before their phase starts.
  */
 export const routePlan: RoutePlanGroup[] = [
   {
     area: 'public',
     title: 'Public pages',
-    summary: 'Open information and, from Phase 2, public discovery of lost and found items.',
+    summary: 'Open information, previews, and (from Phase 2) public discovery of lost and found items.',
     routes: [
       {
         path: '/',
         label: 'Home',
-        description: 'Project identity, recovery model, and Phase 0 foundation status.',
+        description: 'Project identity, recovery model, planned capabilities, categories, and community impact.',
         status: 'implemented',
-        phase: 'Phase 0',
-      },
-      {
-        path: '/about',
-        label: 'About',
-        description: 'Mission, scope, and the institutions RECOVPH is designed to connect.',
-        status: 'planned',
-        phase: 'Phase 2',
+        phase: 'Phase 1',
       },
       {
         path: '/how-it-works',
-        label: 'How it works',
-        description: 'Public guide to reporting, matching, ownership checks, and turnover.',
-        status: 'planned',
-        phase: 'Phase 2',
+        label: 'How It Works',
+        description: 'Proposed journey for reporting, discovery, verification, and recovery, plus privacy guidance.',
+        status: 'implemented',
+        phase: 'Phase 1',
+      },
+      {
+        path: '/browse-items',
+        label: 'Browse Items',
+        description:
+          'Public discovery interface with Lost/Found tabs, search, filters, and empty/loading states. Shows clearly labeled sample cards only; no live reports are connected.',
+        status: 'preview',
+        phase: 'Phase 1',
       },
       {
         path: '/lost-items',
-        label: 'Lost items',
-        description: 'Search and filter published lost-item reports. Private fields stay hidden.',
-        status: 'planned',
-        phase: 'Phase 2',
+        label: 'Lost items (redirect)',
+        description: 'Redirects to the Lost Items tab of Browse Items.',
+        status: 'implemented',
+        phase: 'Phase 1',
       },
       {
         path: '/found-items',
-        label: 'Found items',
-        description: 'Search and filter published found-item reports. Exact private locations stay hidden.',
-        status: 'planned',
-        phase: 'Phase 2',
+        label: 'Found items (redirect)',
+        description: 'Redirects to the Found Items tab of Browse Items.',
+        status: 'implemented',
+        phase: 'Phase 1',
+      },
+      {
+        path: '/categories',
+        label: 'Item Categories',
+        description: 'The 12 standard item categories with descriptions, examples, and planned visibility principles.',
+        status: 'implemented',
+        phase: 'Phase 1',
+      },
+      {
+        path: '/about',
+        label: 'About RECOVPH',
+        description: 'Mission, vision, the problem being addressed, civic objectives, and project independence.',
+        status: 'implemented',
+        phase: 'Phase 1',
+      },
+      {
+        path: '/organizations',
+        label: 'Organizations',
+        description:
+          'Proposed benefits and participation model for the eight organization types, plus a static preview of the planned organization portal.',
+        status: 'implemented',
+        phase: 'Phase 1',
       },
       {
         path: '/contact',
         label: 'Contact',
-        description: 'Public support and data-protection contact information.',
-        status: 'planned',
-        phase: 'Phase 2',
+        description:
+          'Contact inquiry form with local validation only. Messages are not delivered or stored; delivery is planned for a later phase.',
+        status: 'implemented',
+        phase: 'Phase 1',
+      },
+      {
+        path: '/get-started',
+        label: 'Get Started',
+        description:
+          'Informational preparation page for lost-item and found-item reporting. No account or report is created.',
+        status: 'preview',
+        phase: 'Phase 1',
       },
       {
         path: '/privacy',
-        label: 'Privacy notice',
-        description: 'Data collected, lawful basis, retention, and citizen rights.',
-        status: 'planned',
-        phase: 'Phase 2',
+        label: 'Privacy Policy (draft)',
+        description: 'Draft privacy policy describing planned collection, public-display limits, retention, and rights.',
+        status: 'implemented',
+        phase: 'Phase 1',
       },
       {
         path: '/terms',
-        label: 'Terms of use',
-        description: 'Acceptable use, institutional responsibilities, and platform rules.',
-        status: 'planned',
-        phase: 'Phase 2',
+        label: 'Terms of Service (draft)',
+        description: 'Draft terms describing Phase 1 scope, acceptable use, and intended rules for later phases.',
+        status: 'implemented',
+        phase: 'Phase 1',
       },
     ],
   },
   {
     area: 'authentication',
     title: 'Authentication',
-    summary: 'Supabase Auth flows for citizens, organization members, and platform staff.',
+    summary: 'Supabase Auth flows for citizens, organization members, and platform staff. The informational /login page exists in Phase 1; no authentication is active.',
     routes: [
       {
         path: '/login',
-        label: 'Sign in',
-        description: 'Email/password and supported recovery sign-in with safe redirect handling.',
-        status: 'planned',
+        label: 'Login (preparation page)',
+        description:
+          'Informational page explaining the planned sign-in and access model. No login form, password, or session exists yet.',
+        status: 'preview',
         phase: 'Phase 1',
       },
       {
         path: '/register',
         label: 'Create account',
-        description: 'Citizen registration. Organization accounts are created only through invitation.',
+        description: 'Citizen registration. Organization accounts are created only through verification and invitation.',
         status: 'planned',
-        phase: 'Phase 1',
+        phase: 'Phase 2',
       },
       {
         path: '/forgot-password',
         label: 'Forgot password',
         description: 'Password reset request and recovery callback.',
         status: 'planned',
-        phase: 'Phase 1',
+        phase: 'Phase 2',
       },
     ],
   },
@@ -152,7 +188,7 @@ export const routePlan: RoutePlanGroup[] = [
         label: 'Profile',
         description: 'Contact details, security settings, privacy choices, and account deletion.',
         status: 'planned',
-        phase: 'Phase 1',
+        phase: 'Phase 2',
       },
     ],
   },

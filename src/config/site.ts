@@ -5,5 +5,5 @@ export const siteConfig = {
   description:
     'A planned unified platform for lost-and-found reporting, item discovery, ownership verification, and accountable recovery coordination.',
   locale: 'en-PH',
-  phaseLabel: 'Phase 0 · Foundation build',
+  phaseLabel: 'Phase 1 · Public website and UI preview',
 } as const;

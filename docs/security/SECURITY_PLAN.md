@@ -1,6 +1,6 @@
 # RECOVPH Security and Privacy Plan
 
-- **Status:** Phase 0 security blueprint. Only the frontend foundation exists; no live backend, authentication, storage, or RLS policies are active.
+- **Status:** Phase 1 security posture and blueprint. The public website, UI previews, and draft policy pages exist; no live backend, authentication, storage, or RLS policies are active.
 - **Last updated:** 2026-12-16
 - **Scope:** Authentication, authorization, organization isolation, sensitive evidence, uploads, input validation, API hardening, audit logging, privacy, account deletion, and retention.
 
@@ -18,22 +18,27 @@ This plan is designed to support compliance with the Philippine Data Privacy Act
 6. Personal data is minimized, retained only as long as needed, and removable through an accountable process.
 7. The baseline stays operable on free tiers without weakening these controls.
 
-## 2. Phase 0 security posture
+## 2. Phase 1 security posture
 
-### Implemented in the foundation
+### Implemented in the current phase
 
 - No credentials, API keys, passwords, tokens, or real personal data exist in the repository.
 - `.env.example` contains variable names and comments only.
 - `.gitignore` excludes `.env` and `.env.*` except `.env.example`.
 - The Supabase client reads only the public project URL and publishable/anon key. It never reads a service-role key.
-- The Supabase client is lazy and returns `null` when configuration is missing. The public home page never calls it.
-- No fake sign-in, fake session, fake record, or pretend backend response exists.
-- Fonts are bundled locally; the page loads no third-party script, analytics, or CDN.
+- The Supabase client is lazy and returns `null` when configuration is missing. No Phase 1 page calls it.
+- No fake sign-in, fake session, fake report, fake submission, or pretend backend response exists.
+- The Browse Items preview is off by default, uses only local sample cards, labels every sample card as a preview, and includes no private contact details, evidence, or exact locations. Its detail dialog has no claim action.
+- The Contact form validates only in the browser. Valid entries show an explicit notice that nothing was sent or saved, and no network request is made.
+- The `/login` and `/get-started` pages are informational preparation pages with no password field, sign-in action, or report form.
+- The Privacy Policy and Terms of Service pages are clearly marked drafts and do not claim independent legal certification or government approval.
+- Fonts are bundled locally; the site loads no third-party script, analytics, or CDN.
 - External links and user content are not inserted as raw HTML. The project has no `dangerouslySetInnerHTML` usage.
-- The dialog traps focus, returns focus, closes on Escape, and labels its title and description.
+- The public dialog and mobile navigation drawer trap focus, return focus, close on Escape, label their purpose, and lock body scroll while open.
+- No government logos, invented partnerships, or official endorsement claims appear in the interface.
 - The portal shell, when used in later phases, is only a layout. It is not mounted and grants no access.
 
-### Required from Phase 1 onward (not yet implemented)
+### Required from Phase 2 onward (not yet implemented)
 
 - Supabase project, schema migrations, helper functions, and RLS policies.
 - Supabase Auth configuration and real sign-in, registration, recovery, and email verification.
@@ -46,20 +51,20 @@ This plan is designed to support compliance with the Philippine Data Privacy Act
 
 | Threat | Example | Primary controls | Phase |
 | --- | --- | --- | --- |
-| Privilege escalation | User updates `profiles.platform_role` or inserts an admin membership | Column-limited grants, no direct membership writes, super-admin-only RPC, audit | 1 |
-| Broken object access | Citizen reads another citizen's claim or report by ID | RLS on every table, ownership checks, safe views, object IDs are not authorization | 1 |
-| Cross-organization access | Staff of Organization A reads Organization B cases | `private.has_org_role` helpers, org-scoped policies, scoped views | 1 / 3 |
+| Privilege escalation | User updates `profiles.platform_role` or inserts an admin membership | Column-limited grants, no direct membership writes, super-admin-only RPC, audit | 2 |
+| Broken object access | Citizen reads another citizen's claim or report by ID | RLS on every table, ownership checks, safe views, object IDs are not authorization | 2 |
+| Cross-organization access | Staff of Organization A reads Organization B cases | `private.has_org_role` helpers, org-scoped policies, scoped views | 2 / 3 |
 | Private evidence disclosure | Ownership answers returned by a list API or notification | Restricted column, RPC-only access, safe views, no answers in logs/notifications, access audit | 3 |
 | Exact location disclosure | Public found-item page shows the storage room or home address | Separate `public_location` and `private_location_note`; public views omit private columns | 2 |
-| Account takeover | Credential stuffing or stolen session | Supabase Auth, strong password policy, email verification, rate limits, session revocation, MFA for platform staff before production | 1 |
+| Account takeover | Credential stuffing or stolen session | Supabase Auth, strong password policy, email verification, rate limits, session revocation, MFA for platform staff before production | 2 |
 | Malicious upload | SVG with script, polyglot file, EXIF GPS leak | Server-side type detection, allowlist, re-encode, strip metadata, no SVG, separate buckets, size limits | 2 |
-| Invitation abuse | Attacker accepts an invitation sent to another email or reuses a token | Hashed random token, matching verified email, single use, expiry, no token in logs | 1 / 4 |
+| Invitation abuse | Attacker accepts an invitation sent to another email or reuses a token | Hashed random token, matching verified email, single use, expiry, no token in logs | 2 / 4 |
 | Spam and abuse | Mass fake reports, harassment, false flags | RPC rate limits, auth requirement, flagging, moderation, optional CAPTCHA at auth | 2 / 4 |
-| Injection and XSS | Script in report text or crafted RPC input | Parameterized queries, database checks, React output escaping, no raw HTML, plain-text storage | 1 |
-| Audit tampering | Privileged user edits or deletes history | No API write grants, append-only trigger, trusted-function writes, restricted read | 1 / 4 |
+| Injection and XSS | Script in report text or crafted RPC input | Parameterized queries, database checks, React output escaping, no raw HTML, plain-text storage | 2 |
+| Audit tampering | Privileged user edits or deletes history | No API write grants, append-only trigger, trusted-function writes, restricted read | 2 / 4 |
 | Insider misuse | Reviewer reads evidence without a case need | RBAC, conflict-of-interest checks, least privilege, access audit, periodic review | 3 / 4 |
 | Data over-retention | Closed claims kept forever with identity data | Retention schedule, cleanup job, account deletion workflow | 4 |
-| Secret leakage | Service-role key bundled into JavaScript | Server-only secrets in Edge Functions; no `VITE_` service keys; repository and bundle checks | 1 / 4 |
+| Secret leakage | Service-role key bundled into JavaScript | Server-only secrets in Edge Functions; no `VITE_` service keys; repository and bundle checks | 2 / 4 |
 
 ## 4. Authentication and session management
 
@@ -84,7 +89,7 @@ This plan is designed to support compliance with the Philippine Data Privacy Act
 
 ### Frontend handling
 
-- Show no authenticated UI until a real session exists. Phase 0 has no sign-in links.
+- Show no authenticated UI until a real session exists. Phase 1 has no active login form. The header Login link opens an informational preparation page, and `/get-started` explains reporting without collecting anything.
 - After sign-in, load the profile and roles from the database, not from editable auth metadata or a cached client flag.
 - Sign-out clears local Supabase session state and redirects to a public page.
 - Authentication error messages do not reveal whether an email exists.
@@ -104,7 +109,7 @@ This plan is designed to support compliance with the Philippine Data Privacy Act
 
 ### 5.2 Illustrative policy pattern
 
-The following is a design pattern, not a migration that exists in Phase 0.
+The following is a design pattern, not a migration that exists in Phase 1.
 
 ```sql
 -- Pattern: authenticated owner reads only their own rows.
@@ -200,7 +205,7 @@ Ownership verification is the most sensitive workflow in RECOVPH.
 
 ## 8. Secure file uploads
 
-No upload exists in Phase 0. Before any photo upload ships in Phase 2, all of the following are required.
+No upload exists in Phase 1. Before any photo upload ships in Phase 2, all of the following are required.
 
 ### 8.1 Buckets
 
@@ -275,7 +280,7 @@ Rules:
 
 ### 10.3 Web application headers at deployment
 
-Set these at the static host or reverse proxy when a real deployment exists. They are not configured in Phase 0.
+Set these at the static host or reverse proxy when a real deployment exists. They are not configured in Phase 1.
 
 ```text
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
@@ -347,7 +352,7 @@ Direct `DELETE` on `auth.users` from a client is never allowed. Database foreign
 
 ## 13. Data retention schedule (draft)
 
-These values are proposed and require approval by the project owner and privacy reviewer before production. They are not implemented in Phase 0.
+These values are proposed and require approval by the project owner and privacy reviewer before production. They are not implemented in Phase 1.
 
 | Data | Active period | After closure or inactivity | Notes |
 | --- | --- | --- | --- |
@@ -394,9 +399,9 @@ Before production, the project owner must name a security contact and backup. On
 5. Recover: patch the cause, re-run negative authorization tests, and restore from a clean backup if needed.
 6. Review: document lessons and update this plan, policies, and tests.
 
-## 16. Phase 1 security acceptance checklist
+## 16. Phase 2 security acceptance checklist
 
-Phase 1 cannot be approved unless all items are checked with evidence:
+Phase 2 cannot be approved unless all items are checked with evidence:
 
 - [ ] Supabase project is linked through `.env.local`; no secret key exists in any `VITE_` variable or client bundle.
 - [ ] Migrations create all 15 tables, enums, constraints, indexes, timestamps, and triggers.
@@ -415,4 +420,4 @@ Phase 1 cannot be approved unless all items are checked with evidence:
 - [ ] No placeholder or real personal data is committed.
 - [ ] Negative RLS tests and results are documented.
 
-Phase 3 adds the claim verification, case, event, and turnover checks from sections 5.3 and 7. Phase 4 adds uploads, account deletion, retention jobs, and production hardening.
+Phase 2 also adds the report, public-discovery, upload, and contact-delivery checks described in this plan. Phase 3 adds the claim verification, case, event, and turnover checks from sections 5.3 and 7. Phase 4 adds account deletion, retention jobs, and production hardening.

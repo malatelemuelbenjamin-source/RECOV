@@ -1,13 +1,13 @@
 # RECOVPH Environment Setup
 
-- **Status:** Verified for Phase 0 on 2026-12-16.
-- **Scope:** Local development, Freebuff preview, environment variables, dependency versions, Phase 0 checks, and known limitations.
+- **Status:** Verified for Phase 1 on 2026-12-16.
+- **Scope:** Local development, Freebuff preview, environment variables, dependency versions, Phase 1 checks, and known limitations.
 
 ## 1. Environment inspected
 
 | Item | Finding |
 | --- | --- |
-| Workspace | New empty project folder in a Freebuff cloud workspace, on branch `freebuff/fc489df692677ba95ad47f97` |
+| Workspace | Existing RECOVPH project folder in a Freebuff cloud workspace, on branch `freebuff/fc489df692677ba95ad47f97` |
 | Operating environment | Linux cloud VM; terminal and file editing supported |
 | Node.js | `v24.22.1` |
 | npm | `11.19.1` |
@@ -16,7 +16,7 @@
 | Preview | Freebuff preview panel maps a public preview hostname to port `3003` on the workspace |
 | Backend variables | No `SUPABASE_*` or `VITE_*` environment variables were set in the command environment |
 | Connected backend | None. No Supabase project or credentials were available through the workspace service lookup |
-| Existing files | The workspace was empty before Phase 0; the React + Vite stack was selected because Node, npm, and Vite are supported |
+| Existing files | Existing Phase 0 project files were preserved; Phase 1 replaced only the public shell and added new public components, constants, and pages |
 
 No Freebuff-specific build commands were invented. The setup uses standard npm and Vite commands, with one Vite environment variable for the preview hostname.
 
@@ -28,7 +28,7 @@ Direct dependencies from `package-lock.json` and `npm ls --depth=0`:
 | --- | --- | --- |
 | `react` | 19.3.1 | UI runtime |
 | `react-dom` | 19.3.1 | DOM renderer |
-| `react-router-dom` | 7.18.7 | SPA routes; only `/` and `*` are active |
+| `react-router-dom` | 7.18.7 | SPA routes; Phase 1 public routes, redirects, and the not-found fallback are active |
 | `@supabase/supabase-js` | 2.120.1 | Prepared browser client |
 | `lucide-react` | 1.92.0 | Icons |
 | `@fontsource-variable/plus-jakarta-sans` | 5.3.1 | Locally bundled variable font |
@@ -56,7 +56,7 @@ TypeScript is held on the 5.9 line because `typescript-eslint` 8.76 declares `ty
 - Git, optional for local development
 - A current browser (Chrome, Edge, Firefox, or Safari)
 
-No global CLI, database, Docker, or Supabase account is needed to run Phase 0.
+No global CLI, database, Docker, or Supabase account is needed to run Phase 1.
 
 ## 4. First-time setup
 
@@ -66,8 +66,8 @@ cp .env.example .env.local
 npm run dev
 ```
 
-- `npm install` uses the lockfile. Do not upgrade dependencies while installing for Phase 0.
-- `.env.local` is optional in Phase 0. Leave the values empty if no Supabase project exists.
+- `npm install` uses the lockfile. Do not upgrade dependencies while installing for Phase 1.
+- `.env.local` is optional in Phase 1. Leave the `VITE_` values empty if no Supabase project exists.
 - The dev server listens on `0.0.0.0:3003` with `strictPort: true`.
 - Local URL: `http://localhost:3003/`
 - The Freebuff preview panel shows the app on port `3003`.
@@ -113,13 +113,13 @@ A `200` response confirms Vite accepts the preview host. The Browser panel shows
 | `npm run build` | `tsc -b && vite build` | Type check and create `dist/` |
 | `npm run preview` | `vite preview` | Serve the built app on port 3003 |
 
-There is no test script in Phase 0 because no test runner is installed. Automated tests begin with the security checks in Phase 1.
+There is no test script in Phase 1 because no test runner is installed. Automated tests begin with the security checks in Phase 2.
 
 ## 6. Environment variables
 
 Only variable names are in `.env.example`. No real values are in the repository.
 
-| Variable | Required in Phase 0 | Exposed to browser | Source | Notes |
+| Variable | Required in Phase 1 | Exposed to browser | Source | Notes |
 | --- | --- | --- | --- | --- |
 | `VITE_SUPABASE_URL` | No | Yes | Supabase Dashboard → Project Settings → Data API | Must be a valid `http(s)` URL to count as configured |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | No | Yes | Supabase Dashboard → Project Settings → API Keys | Preferred public client key; safe for the browser only with RLS enabled |
@@ -129,7 +129,7 @@ Client behavior in `src/integrations/supabase/client.ts`:
 
 - Reads the URL and key from Vite environment values.
 - Treats missing values or an invalid URL as "not configured."
-- `getSupabaseClient()` returns `null` when not configured. It is lazy and never called by the current public page.
+- `getSupabaseClient()` returns `null` when not configured. It is lazy and never called by any Phase 1 public page.
 - Uses `persistSession: true`, `autoRefreshToken: true`, `detectSessionInUrl: true`, and `flowType: 'pkce'` when a client is created.
 - Never reads or references a service-role key.
 
@@ -145,49 +145,55 @@ Checking that only the example file exists:
 
 ```bash
 find . -maxdepth 1 -name '.env*' -printf '%f\n'
-# Expected: .env.example
+# Expected: .env.example, plus at most a local, gitignored .env.local
 ```
 
-## 7. Connecting Supabase (after Phase 0 approval)
+## 7. Connecting Supabase (after Phase 1 approval)
 
-Phase 0 does not create a project or run migrations. When Phase 1 starts:
+Phase 1 does not create a project or run migrations. When Phase 2 starts:
 
 1. Create a free Supabase project and choose the closest available region to the Philippines.
 2. Copy the project URL into `.env.local` as `VITE_SUPABASE_URL`.
 3. Copy the publishable (or legacy anon) client key into `.env.local` as `VITE_SUPABASE_PUBLISHABLE_KEY`. Keep the secret/service-role key out of the frontend.
 4. Restart the dev server. The prepared client will now return a configured client when called.
 5. Configure Supabase Auth: email provider, email confirmation, password policy, site URL, redirect allowlist (`http://localhost:3003` locally), and rate limits.
-6. Review and apply migrations from `supabase/migrations/` only after they exist. Phase 0 contains only a README there.
-7. Confirm Row Level Security and grants with the Phase 1 checklist in the [security plan](../security/SECURITY_PLAN.md) before using any real or personal data.
+6. Review and apply migrations from `supabase/migrations/` only after they exist. Phase 1 contains only a README there.
+7. Confirm Row Level Security and grants with the Phase 2 checklist in the [security plan](../security/SECURITY_PLAN.md) before using any real or personal data.
 
 Do not enable paid add-ons. Confirm current free-tier limits and inactivity pause behavior in the Supabase dashboard before relying on them.
 
-## 8. Phase 0 verification results
+## 8. Phase 1 verification results
 
 Checks were run on 2026-12-16 from the project root.
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| `npm install --no-audit --no-fund` | Pass | 185 packages installed |
 | `npm run typecheck` | Pass | Exit code 0; no TypeScript errors |
-| `npm run lint` | Pass | Exit code 0; an initial fast-refresh export error in `Button.tsx` was fixed by moving `buttonClassName` to `button-styles.ts` |
-| `npm run build` | Pass | Exit code 0; Vite 8.4.4 built in 517 ms; JS 307.47 kB (gzip 95.63 kB), CSS 52.80 kB (gzip 11.36 kB); fonts emitted locally |
+| `npm run lint` | Pass | Exit code 0; no ESLint errors or warnings |
+| `npm run build` | Pass | Exit code 0; Vite 8.4.4 built in about 680 ms; JS 448.33 kB (gzip 127.20 kB), CSS 57.03 kB (gzip 12.16 kB); fonts emitted locally |
 | Dev server | Pass | Vite ready on port 3003; request with the preview `Host` header returned HTTP 200 |
-| Preview browser | Pass | Page loaded at 1024 px and 390 px widths with no console messages and successful asset requests; no horizontal page overflow at 390 px; dialog opened with focus on Close, Escape closed it and returned focus to the trigger, and body scroll was locked while open |
-| Environment files | Pass | Only `.env.example` exists; no real credentials |
-| Repository secret scan | Pass | 69 project files and `dist/` scanned; no API keys, tokens, hardcoded passwords, live Supabase values, or Supabase project URLs found; only `.env.example` is present |
-| Documentation link check | Pass | 25 relative Markdown links checked; 0 broken |
+| Route sweep (1280 px) | Pass | All 11 public routes, Get Started intent variants, Login, both redirects, and the not-found fallback loaded with the expected titles and headings; 0 console errors, 0 warnings, 0 broken images |
+| Desktop navigation | Pass | All six header links navigate and show the active state; Login and Get Started point to their preparation pages; all footer links point to valid public routes; logo returns home |
+| FAQ interaction | Pass | Native `<details>` items open by mouse click and keyboard Enter |
+| Browse Items preview | Pass | Default honest empty state with 0 cards; "Show sample preview" shows a loading state then 6 cards per tab (12 local samples); tabs, search, category, municipality, date filters, reset, no-result state, deep links, and hide action verified |
+| Item dialog and keyboard tabs | Pass | Dialog has no claim action, closes on Escape, and returns focus to the triggering card; Arrow keys, Home, and End move between tabs |
+| Contact validation | Pass | Empty, invalid email, and short-message cases show inline errors and focus the first invalid field; a valid submit shows the "nothing was sent or saved" notice, keeps the entries, makes 0 network requests, and clears the notice on edit |
+| Mobile navigation (390 px) | Pass | Modal drawer opens with focus on Close, traps focus, locks scroll, closes on Escape and returns focus to the menu button, and closes when a link navigates |
+| Responsive overflow | Pass | All public routes checked at 320, 390, 768, 1024, and 1280 px widths; no horizontal page overflow |
+| Environment files | Pass | Only `.env.example` is tracked; `.env.local` is gitignored and has no `VITE_` Supabase values. No credentials were added in Phase 1 |
+| Repository and build secret scan | Pass | 103 project files plus `dist/` scanned; no key-like values, private keys, live Supabase URLs, or non-empty Supabase values found in tracked or generated files |
+| Documentation link check | Pass | 21 Markdown files; 25 relative links checked; 0 broken |
 
-`npm run preview` was not run separately; the production build output and the dev server were verified. No automated tests, accessibility audit, penetration test, or load test exist in Phase 0.
+`npm run preview` was not run separately; the production build output and the dev server were verified. No automated tests, formal accessibility audit, penetration test, or load test exist in Phase 1. Draft policy pages were checked for layout and links, not for legal sufficiency.
 
 ## 9. Troubleshooting
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | Vite exits with "Port 3003 is already in use" | Another process is using the strict port | Stop only this project's dev server process, or change the port in `README.md`, `vite.config.ts`, and docs together |
-| Vite reports "Found another Vite dev process for this project" | A previous dev server for this workspace is still running | Stop that previous server by its PID, then start again |
+| Vite reports "Found another Vite dev process for this project" | A previous dev server for this workspace is still running, or a cloud runner restart left a stale command lock | Check the PID with `ps -p <pid>`. If it is running, stop only that server by its PID. If it is defunct and port 3003 is free, remove only the stale JSON in `node_modules/.vite/lock/` and start again |
 | Preview shows `403` or blocked host | Preview hostname is not allowed | Restart with `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` set to the exact preview hostname for that process |
-| `getSupabaseClient()` returns `null` | Missing URL/key or invalid URL | Add values to `.env.local`, restart the dev server; this is expected in Phase 0 |
+| `getSupabaseClient()` returns `null` | Missing URL/key or invalid URL | Add values to `.env.local`, restart the dev server; this is expected in Phase 1 |
 | Environment change not picked up | Vite loaded env at startup | Restart `npm run dev` |
 | Build or lint errors after updating TypeScript | TypeScript 7 is outside current `typescript-eslint` peer range | Reinstall from the lockfile; stay on the TypeScript 5.9 line until lint support is confirmed |
 | Node engine warning or Vite start failure | Node is older than 22.12 | Use Node 22.12+ or 24.x |
@@ -208,14 +214,14 @@ Checks were run on 2026-12-16 from the project root.
 - **Preview port:** Freebuff exposes the app on port `3003`; both server and preview configs use that port.
 - **Preview hostname:** The preview hostname must be supplied per process through `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS`. Do not hardcode it.
 - **Command time limits:** Long-running servers must run in the background with logs. During validation, the dev server ran in the background with logs in `/tmp/recovph-dev.log` and its PID in `/tmp/recovph-dev.pid`.
-- **Package versions:** Latest available packages were installed at Phase 0, except TypeScript, which was intentionally kept on 5.9 for lint compatibility.
+- **Package versions:** Latest available packages were installed at Phase 0, except TypeScript, which was intentionally kept on 5.9 for lint compatibility. Phase 1 added no new dependencies.
 - **No deployment:** No production hosting, domain, or public URL was configured. Freebuff preview is a development preview, not a deployment.
 - **No paid services:** No paid APIs, email/SMS services, mapping, or analytics were activated.
 
 ## 12. Next setup actions
 
-1. User approves Phase 0.
+1. User approves Phase 1.
 2. Create a free Supabase project and supply local credentials through `.env.local`.
-3. Configure Auth and begin reviewed migrations and RLS policies from Phase 1.
+3. Configure Auth and begin reviewed migrations and RLS policies from Phase 2.
 4. Approve category seeds and the draft retention schedule.
 5. Select free static hosting only when deployment is in scope.
